@@ -9,7 +9,7 @@ class SearchResult:
 
 
 def find_max_corssing(array, low, mid, high):
-    left_sum = right_sum = float('-inf')
+    left_sum = right_sum = float("-inf")
     sum_value = 0
     for i in reversed(range(low, mid)):
         sum_value += array[i]
@@ -25,7 +25,11 @@ def find_max_corssing(array, low, mid, high):
             max_right_index = i
 
     print(right_sum + left_sum)
-    return SearchResult(left_index=max_left_index, right_index=max_right_index, max_sum=right_sum + left_sum)
+    return SearchResult(
+        left_index=max_left_index,
+        right_index=max_right_index,
+        max_sum=right_sum + left_sum,
+    )
 
 
 def find_max_subarray(array, low=None, high=None):
@@ -43,6 +47,5 @@ def find_max_subarray(array, low=None, high=None):
     left_result = find_max_subarray(array, low, mid)
     right_result = find_max_subarray(array, mid, high)
     cross_result = find_max_corssing(array, low, mid, high)
-
 
     return max(left_result, right_result, cross_result, key=lambda x: x.max_sum)

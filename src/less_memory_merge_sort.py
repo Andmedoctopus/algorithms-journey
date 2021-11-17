@@ -6,8 +6,8 @@ def merge(array, begin, mid, end):
 
     left = array[begin:mid]
     right = array[mid:end]
-    left.append(float('inf'))
-    right.append(float('inf'))
+    left.append(float("inf"))
+    right.append(float("inf"))
 
     for general_index in range(begin, end):
         if left[left_index] < right[right_index]:

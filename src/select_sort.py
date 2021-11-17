@@ -1,10 +1,11 @@
 from copy import copy
 
+
 def select_sort(mass):
     mass = copy(mass)
 
     n = len(mass)
-    for i in range(n-1):
+    for i in range(n - 1):
         min_val_index = i
 
         for j in range(i, n):

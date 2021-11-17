@@ -24,4 +24,3 @@ def temperature(days: int):
         stack.append(Day(value=days[i], index=i))
 
     return result
-

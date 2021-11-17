@@ -27,10 +27,11 @@ def find_celebrity(persons: List[Person]):
 
     for i in range(len(persons)):
         other_person = persons[i]
-        if i!= l_index and not other_person.knows(celebrity) or celebrity.knows(other_person):
+        if (
+            i != l_index
+            and not other_person.knows(celebrity)
+            or celebrity.knows(other_person)
+        ):
             return None
 
     return celebrity
-
-
-

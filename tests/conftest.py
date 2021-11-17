@@ -1,6 +1,7 @@
 import pytest
 from tasks.src.celebrity import Person
 
+
 @pytest.fixture
 def temperature_days():
     return [13, 12, 15, 11, 9, 12, 16]
@@ -23,31 +24,39 @@ def expected_temperature_days():
 
 @pytest.fixture
 def celebrity():
-    return Person('Michle')
+    return Person("Michle")
 
 
 @pytest.fixture
 def non_celebrity():
-    return Person('Michle', {"Ivan"})
-
+    return Person("Michle", {"Ivan"})
 
 
 @pytest.fixture
 def people():
     return [
-        Person('John', {
-            'Michle',
-            'Ivan',
-        }),
-        Person('Stan', {
-            'John',
-            'Michle',
-            'Ivan',
-        }),
-        Person('Ivan', {
-            'John',
-            'Michle',
-        }),
+        Person(
+            "John",
+            {
+                "Michle",
+                "Ivan",
+            },
+        ),
+        Person(
+            "Stan",
+            {
+                "John",
+                "Michle",
+                "Ivan",
+            },
+        ),
+        Person(
+            "Ivan",
+            {
+                "John",
+                "Michle",
+            },
+        ),
     ]
 
 
@@ -71,4 +80,3 @@ def max_subarray_array():
 @pytest.fixture
 def max_subarray_expected():
     return [18, 20, -7, 12]
-
