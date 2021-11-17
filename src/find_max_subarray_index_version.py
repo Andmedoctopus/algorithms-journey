@@ -33,6 +33,9 @@ def find_max_corssing(array, low, mid, high):
 
 
 def find_max_subarray(array, low=None, high=None):
+    if not array:
+        return SearchResult(left_index=0, right_index=0, max_sum=0)
+
     if low is None:
         low = 0
     if high is None:
