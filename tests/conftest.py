@@ -1,10 +1,25 @@
+from typing import Any
+from dataclasses import dataclass
 import pytest
 from tasks.src.celebrity import Person
 
 
-@pytest.fixture
-def temperature_days():
-    return [13, 12, 15, 11, 9, 12, 16]
+@dataclass
+class TestCase:
+    input_data: Any
+    expected: Any
+
+
+temperature_samples = [
+    TestCase(
+        input_data=[13, 12, 15, 11, 9, 12, 16],
+        expected=[2, 1, 4, 2, 1, 1, 0],
+    ),
+    TestCase(
+        input_data=[89, 62, 70, 58, 47, 47, 46, 76, 100, 70],
+        expected=[8, 1, 5, 4, 3, 2, 1, 1, 0, 0],
+    ),
+]
 
 
 @pytest.fixture
@@ -15,11 +30,6 @@ def exit_point():
 @pytest.fixture
 def expected_path_result():
     return 35
-
-
-@pytest.fixture
-def expected_temperature_days():
-    return [2, 1, 4, 2, 1, 1, 0]
 
 
 @pytest.fixture
