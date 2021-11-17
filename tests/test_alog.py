@@ -1,3 +1,5 @@
+import pytest
+
 from tasks.src.temperature import temperature
 from tasks.src.best_path import paths
 from tasks.src.celebrity import find_celebrity
@@ -5,8 +7,13 @@ from tasks.src.find_max_subarray_index_version import (
     find_max_subarray as find_max_sub_array_less_mem,
 )
 from tasks.src.find_max_subarray import find_max_subarray
+from .conftest import temperature_samples
 
 
+@pytest.mark.parametrize(
+    "temperature_days, expected_temperature_days",
+    ((i.input_data, i.expected) for i in temperature_samples),
+)
 def test__temperature_search__pass(temperature_days, expected_temperature_days):
     assert temperature(temperature_days) == expected_temperature_days
 
