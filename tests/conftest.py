@@ -1,5 +1,5 @@
 import pytest
-from .celebrity import Person
+from tasks.src.celebrity import Person
 
 @pytest.fixture
 def temperature_days():

@@ -1,8 +1,8 @@
-from .temperature import temperature
-from .best_path import paths
-from .celebrity import find_celebrity
-from .find_max_subarray_index_version import find_max_subarray as find_max_sub_array_less_mem
-from .find_max_subarray import find_max_subarray
+from tasks.src.temperature import temperature
+from tasks.src.best_path import paths
+from tasks.src.celebrity import find_celebrity
+from tasks.src.find_max_subarray_index_version import find_max_subarray as find_max_sub_array_less_mem
+from tasks.src.find_max_subarray import find_max_subarray
 
 
 def test__temperature_search__pass(temperature_days, expected_temperature_days):

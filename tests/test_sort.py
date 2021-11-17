@@ -1,9 +1,9 @@
 import pytest
 from faker import Faker
-from .insert_sort import insert_sort
-from .merge_sort import merge_sort
-from .select_sort import select_sort
-from .less_memory_merge_sort import merge_sort as lm_merge_sort
+
+from tasks.src.insert_sort import insert_sort
+from tasks.src.select_sort import select_sort
+from tasks.src.less_memory_merge_sort import merge_sort as lm_merge_sort
 
 
 
@@ -21,10 +21,10 @@ def sorted_mass():
     return SORTED
 
 
-@pytest.mark.parametrize('alog', (merge_sort, insert_sort,  select_sort, lm_merge_sort))
-def test_sort(alog, sorted_mass, unsorted_mass):
-    result = alog(unsorted_mass)
+@pytest.mark.parametrize('algo', (insert_sort,  select_sort, lm_merge_sort))
+def test_sort(algo, sorted_mass, unsorted_mass):
+    result = algo(unsorted_mass)
     if result is None:
         assert unsorted_mass == sorted_mass
     else:
-        assert alog(unsorted_mass) == sorted_mass
+        assert result == sorted_mass
