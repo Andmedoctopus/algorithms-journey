@@ -3,7 +3,7 @@ from typing import Any
 import ast
 from dataclasses import dataclass
 import pytest
-from tasks.src.celebrity import Person
+from tasks.src.entities import Person
 
 
 @dataclass

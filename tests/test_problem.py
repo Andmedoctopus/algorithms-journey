@@ -1,13 +1,13 @@
 import pytest
 
-from tasks.src.temperature import temperature
-from tasks.src.best_path import paths
-from tasks.src.celebrity import find_celebrity
-from tasks.src.find_max_subarray_index_version import (
-    find_max_subarray as find_max_sub_array_less_mem,
+from tasks.src.problems import (
+    temperature,
+    paths,
+    find_celebrity,
+    find_max_sub_array_less_mem,
+    find_max_subarray,
+    eval_rpn,
 )
-from tasks.src.find_max_subarray import find_max_subarray
-from tasks.src.reverse_polish_notation_evaluate import eval_rpn
 
 
 from .conftest import temperature_samples, generate_data_for_subarray, rpn_tokens

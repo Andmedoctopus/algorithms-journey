@@ -1,10 +1,12 @@
 import pytest
 from faker import Faker
 
-from tasks.src.insert_sort import insert_sort
-from tasks.src.select_sort import select_sort
-from tasks.src.less_memory_merge_sort import merge_sort as lm_merge_sort
-from tasks.src import heap_sort
+from tasks.src.sorts import (
+    insert_sort,
+    select_sort,
+    lm_merge_sort,
+    heap_sort,
+)
 
 
 f = Faker()
