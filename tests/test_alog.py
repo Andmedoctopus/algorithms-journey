@@ -56,11 +56,8 @@ def test_find_max_subarray(max_subarray_array, max_subarray_expected):
     assert result.max_sum == max_subarray_expected
 
 
-
-
 @pytest.mark.parametrize(
-    "input_data, expected",
-    ((i.input_data, i.expected) for i in rpn_tokens)
+    "input_data, expected", ((i.input_data, i.expected) for i in rpn_tokens)
 )
 def test_eval_rpn(input_data, expected):
     assert eval_rpn(input_data) == expected
