@@ -1,4 +1,6 @@
+from pathlib import Path
 from typing import Any
+import ast
 from dataclasses import dataclass
 import pytest
 from tasks.src.celebrity import Person
@@ -21,6 +23,31 @@ temperature_samples = [
     ),
 ]
 
+
+def generate_data_for_subarray():
+    yield TestCase(
+        input_data=[13, -3, -25, 20, -3, -16, -23, 18, 20, -7, 12, -5, -22, 15, -4, 7],
+        expected=sum([18, 20, -7, 12]),
+    )
+    with open(Path("tests/data/testcase_subarray.txt").absolute()) as f:
+        yield TestCase(input_data=ast.literal_eval(f.readline()), expected=9096)
+    yield TestCase(input_data=[], expected=0)
+
+
+rpn_tokens = [
+    TestCase(
+        input_data=["2","1","+","3","*"],
+        expected=9,
+    ),
+    TestCase(
+        input_data=["4","13","5","/","+"],
+        expected=6,
+    ),
+    TestCase(
+        input_data=["10","6","9","3","+","-11","*","/","*","17","+","5","+"],
+        expected=22,
+    ),
+]
 
 @pytest.fixture
 def exit_point():
@@ -80,13 +107,3 @@ def people_with_celebrity(people, celebrity):
 def people_without_celebrity(people, non_celebrity):
     people.append(non_celebrity)
     return people
-
-
-@pytest.fixture
-def max_subarray_array():
-    return [13, -3, -25, 20, -3, -16, -23, 18, 20, -7, 12, -5, -22, 15, -4, 7]
-
-
-@pytest.fixture
-def max_subarray_expected():
-    return [18, 20, -7, 12]

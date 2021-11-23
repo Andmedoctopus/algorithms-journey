@@ -7,7 +7,10 @@ from tasks.src.find_max_subarray_index_version import (
     find_max_subarray as find_max_sub_array_less_mem,
 )
 from tasks.src.find_max_subarray import find_max_subarray
-from .conftest import temperature_samples
+from tasks.src.reverse_polish_notation_evaluate import eval_rpn
+
+
+from .conftest import temperature_samples, generate_data_for_subarray, rpn_tokens
 
 
 @pytest.mark.parametrize(
@@ -32,14 +35,32 @@ def test_find_celebrity__with_celebrity__return_nothing(people_without_celebrity
     assert find_celebrity(people_without_celebrity) is None
 
 
+@pytest.mark.parametrize(
+    "max_subarray_array, max_subarray_expected",
+    ((i.input_data, i.expected) for i in generate_data_for_subarray()),
+)
 def test_find_max_subarray_index_version(max_subarray_array, max_subarray_expected):
     result = find_max_sub_array_less_mem(max_subarray_array)
     assert (
-        max_subarray_array[result.left_index : result.right_index + 1]
+        sum(max_subarray_array[result.left_index : result.right_index + 1])
         == max_subarray_expected
     )
 
 
+@pytest.mark.parametrize(
+    "max_subarray_array, max_subarray_expected",
+    ((i.input_data, i.expected) for i in generate_data_for_subarray()),
+)
 def test_find_max_subarray(max_subarray_array, max_subarray_expected):
     result = find_max_subarray(max_subarray_array)
-    assert result.array == max_subarray_expected
+    assert result.max_sum == max_subarray_expected
+
+
+
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    ((i.input_data, i.expected) for i in rpn_tokens)
+)
+def test_eval_rpn(input_data, expected):
+    assert eval_rpn(input_data) == expected
