@@ -36,18 +36,33 @@ def generate_data_for_subarray():
 
 rpn_tokens = [
     TestCase(
-        input_data=["2","1","+","3","*"],
+        input_data=["2", "1", "+", "3", "*"],
         expected=9,
     ),
     TestCase(
-        input_data=["4","13","5","/","+"],
+        input_data=["4", "13", "5", "/", "+"],
         expected=6,
     ),
     TestCase(
-        input_data=["10","6","9","3","+","-11","*","/","*","17","+","5","+"],
+        input_data=[
+            "10",
+            "6",
+            "9",
+            "3",
+            "+",
+            "-11",
+            "*",
+            "/",
+            "*",
+            "17",
+            "+",
+            "5",
+            "+",
+        ],
         expected=22,
     ),
 ]
+
 
 @pytest.fixture
 def exit_point():

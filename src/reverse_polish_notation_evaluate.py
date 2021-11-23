@@ -7,7 +7,7 @@ def eval_rpn(tokens: List[str]):
         "+": operator.add,
         "-": operator.sub,
         "*": operator.mul,
-        "/": lambda a,b: (int(a/b)),
+        "/": lambda a, b: (int(a / b)),
     }
 
     digit_stack = []
@@ -16,10 +16,10 @@ def eval_rpn(tokens: List[str]):
             b = digit_stack.pop()
             a = digit_stack.pop()
             result = operations_map[token](a, b)
-            print(f'execute {a} {token} {b} = {result}')
+            print(f"execute {a} {token} {b} = {result}")
             digit_stack.append(result)
         else:
-            print(f'add to stack {token}')
+            print(f"add to stack {token}")
             digit_stack.append(int(token))
         print(digit_stack)
 
