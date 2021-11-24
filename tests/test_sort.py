@@ -6,6 +6,7 @@ from tasks.src.sorts import (
     select_sort,
     lm_merge_sort,
     heap_sort,
+    quick_sort,
 )
 
 
@@ -25,7 +26,9 @@ def sorted_mass():
     return SORTED
 
 
-@pytest.mark.parametrize("algo", (insert_sort, select_sort, lm_merge_sort, heap_sort))
+@pytest.mark.parametrize(
+    "algo", (insert_sort, select_sort, lm_merge_sort, heap_sort, quick_sort)
+)
 def test_sort(algo, sorted_mass, unsorted_mass):
     result = algo(unsorted_mass)
     if result is None:
