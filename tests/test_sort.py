@@ -8,6 +8,7 @@ from tasks.src.sorts import (
     quick_sort,
     count_sort,
     radix_sort,
+    bucket_sort,
 )
 
 
@@ -20,7 +21,16 @@ def check_result_of_algorithm(algo, unsorted_array, sorted_array):
 
 
 @pytest.mark.parametrize(
-    "algo", (insert_sort, select_sort, lm_merge_sort, heap_sort, quick_sort, count_sort)
+    "algo",
+    (
+        insert_sort,
+        select_sort,
+        lm_merge_sort,
+        heap_sort,
+        quick_sort,
+        count_sort,
+        bucket_sort,
+    ),
 )
 def test_sort(algo, sorted_mass, unsorted_mass):
     check_result_of_algorithm(

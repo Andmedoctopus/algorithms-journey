@@ -5,3 +5,4 @@ from .heap_sort import heap_sort
 from .quick_sort import quick_sort
 from .count_sort import count_sort
 from .radix_sort import radix_sort
+from .bucket_sort import bucket_sort
