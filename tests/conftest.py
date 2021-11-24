@@ -151,9 +151,11 @@ def unsorted_repeated_mass(sorted_repeated_mass):
     random.shuffle(unsorted)
     return unsorted
 
+
 @pytest.fixture
 def unsorted_big_values_array():
     return [random.randint(0, 1000) for _ in range(random.randint(5, 10))]
+
 
 @pytest.fixture
 def sorted_big_values_array(unsorted_big_values_array):

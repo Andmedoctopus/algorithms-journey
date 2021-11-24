@@ -41,4 +41,3 @@ def rebalance_heap(array):
 def heap_sort(array):
     build_max_heap(array)
     rebalance_heap(array)
-

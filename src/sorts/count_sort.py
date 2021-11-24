@@ -17,4 +17,3 @@ def count_sort(array):
         result[result_index - 1] = value
 
     return result
-
