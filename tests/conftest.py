@@ -1,8 +1,12 @@
+import ast
+import random
 from pathlib import Path
 from typing import Any
-import ast
 from dataclasses import dataclass
+from copy import copy
+
 import pytest
+
 from tasks.src.entities import Person
 
 
@@ -122,3 +126,35 @@ def people_with_celebrity(people, celebrity):
 def people_without_celebrity(people, non_celebrity):
     people.append(non_celebrity)
     return people
+
+
+@pytest.fixture
+def unsorted_mass(sorted_mass):
+    unsorted = copy(sorted_mass)
+    random.shuffle(unsorted)
+    return unsorted
+
+
+@pytest.fixture
+def sorted_mass():
+    return list(range(random.randint(10, 20)))
+
+
+@pytest.fixture
+def sorted_repeated_mass():
+    return [i for i in range(random.randint(3, 5)) for _ in range(random.randint(1, 5))]
+
+
+@pytest.fixture
+def unsorted_repeated_mass(sorted_repeated_mass):
+    unsorted = copy(sorted_repeated_mass)
+    random.shuffle(unsorted)
+    return unsorted
+
+@pytest.fixture
+def unsorted_big_values_array():
+    return [random.randint(0, 1000) for _ in range(random.randint(5, 10))]
+
+@pytest.fixture
+def sorted_big_values_array(unsorted_big_values_array):
+    return sorted(unsorted_big_values_array)
