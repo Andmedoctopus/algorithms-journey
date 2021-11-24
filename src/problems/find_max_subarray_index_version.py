@@ -24,7 +24,6 @@ def find_max_corssing(array, low, mid, high):
             right_sum = sum_value
             max_right_index = i
 
-    print(right_sum + left_sum)
     return SearchResult(
         left_index=max_left_index,
         right_index=max_right_index,
@@ -41,7 +40,6 @@ def find_max_subarray(array, low=None, high=None):
     if high is None:
         high = len(array)
 
-    print(low, high)
     if high - low == 1:
         return SearchResult(left_index=low, right_index=high, max_sum=array[low])
 
