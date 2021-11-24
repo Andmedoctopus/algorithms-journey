@@ -1,5 +1,4 @@
-def swap_values(array, i, j):
-    array[i], array[j] = array[j], array[i]
+from tasks.src.common_comand import swap_values
 
 
 def partition(array, begin, end):
