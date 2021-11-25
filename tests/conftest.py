@@ -8,6 +8,7 @@ from copy import copy
 import pytest
 
 from tasks.src.entities import Person
+from tasks.src.datastructures import SimpleHashTable
 
 
 @dataclass
@@ -160,3 +161,8 @@ def unsorted_big_values_array():
 @pytest.fixture
 def sorted_big_values_array(unsorted_big_values_array):
     return sorted(unsorted_big_values_array)
+
+
+@pytest.fixture
+def simple_hash_table():
+    return SimpleHashTable()
