@@ -8,7 +8,7 @@ from copy import copy
 import pytest
 
 from tasks.src.entities import Person
-from tasks.src.datastructures import SimpleHashTable
+from tasks.src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
 
 
 @dataclass
@@ -166,3 +166,8 @@ def sorted_big_values_array(unsorted_big_values_array):
 @pytest.fixture
 def simple_hash_table():
     return SimpleHashTable()
+
+
+@pytest.fixture
+def no_collision_simple_hash_table():
+    return NoCollisionSimpleHashTable()

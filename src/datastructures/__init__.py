@@ -1,1 +1,1 @@
-from .hash_table import SimpleHashTable
+from .hash_table import SimpleHashTable, NoCollisionSimpleHashTable

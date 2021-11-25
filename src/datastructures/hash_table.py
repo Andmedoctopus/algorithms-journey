@@ -74,3 +74,36 @@ class SimpleHashTable(AbstractHashTable):
             raise KeyError
 
         return self.table[index]
+
+
+class NoCollisionSimpleHashTable(SimpleHashTable):
+    def init_table(self):
+        self.table = [[] for i in range(self.table_size)]
+
+    def get_node(self, key) -> HashTableNode:
+        index = self.calculate_hash(key)
+
+        for node in self.table[index]:
+            if node.key == key:
+                return node
+
+        raise KeyError
+
+    def insert(self, key: Any, value: Any) -> None:
+        index = self.calculate_hash(key)
+
+        for node in self.table[index]:
+            if node.key == key:
+                node.value = value
+                return
+
+        self.table[index].append(HashTableNode(key=key, value=value))
+
+    def delete(self, key) -> None:
+        self.get(key)
+        index = self.calculate_hash(key)
+
+        for index, node in enumerate(self.table[index]):
+            if node.key == key:
+                self.table.pop(index)
+                return
