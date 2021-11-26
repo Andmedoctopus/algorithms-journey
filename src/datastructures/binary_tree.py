@@ -1,5 +1,5 @@
 from typing import Sequence, Optional
-from tasks.src.entities import BinaryTreeNode
+from src.entities import BinaryTreeNode
 
 
 def get_tree_min(tree_node: BinaryTreeNode) -> BinaryTreeNode:

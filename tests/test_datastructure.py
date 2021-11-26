@@ -1,7 +1,7 @@
 import pytest
 
-from tasks.src.exceptions import CollisionError
-from tasks.src.datastructures.binary_tree import (
+from src.exceptions import CollisionError
+from src.datastructures.binary_tree import (
     get_tree_max,
     get_tree_min,
     insert_value_to_tree,

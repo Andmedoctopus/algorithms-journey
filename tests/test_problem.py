@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.src.problems import (
+from src.problems import (
     temperature,
     paths,
     find_celebrity,

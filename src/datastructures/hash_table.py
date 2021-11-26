@@ -2,8 +2,8 @@ from typing import Any
 from abc import ABC, abstractmethod
 
 
-from tasks.src.entities import HashTableNode
-from tasks.src.exceptions import CollisionError
+from src.entities import HashTableNode
+from src.exceptions import CollisionError
 
 
 class AbstractHashTable(ABC):

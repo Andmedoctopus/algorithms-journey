@@ -1,4 +1,4 @@
-from tasks.src.sorts import insert_sort
+from src.sorts import insert_sort
 
 
 def bucket_sort(array):

@@ -7,9 +7,9 @@ from copy import copy
 
 import pytest
 
-from tasks.src.entities import Person, BinaryTreeNode
-from tasks.src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
-from tasks.src.datastructures.binary_tree import create_tree_from_seq
+from src.entities import Person, BinaryTreeNode
+from src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
+from src.datastructures.binary_tree import create_tree_from_seq
 
 
 @dataclass

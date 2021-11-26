@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.src.sorts import (
+from src.sorts import (
     insert_sort,
     select_sort,
     lm_merge_sort,

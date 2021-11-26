@@ -1,5 +1,5 @@
 from typing import List
-from tasks.src.entities import Person
+from src.entities import Person
 
 
 def find_celebrity(persons: List[Person]):
