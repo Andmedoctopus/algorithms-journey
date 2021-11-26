@@ -7,8 +7,9 @@ from copy import copy
 
 import pytest
 
-from tasks.src.entities import Person
+from tasks.src.entities import Person, BinaryTreeNode
 from tasks.src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
+from tasks.src.datastructures.binary_tree import create_tree_from_seq
 
 
 @dataclass
@@ -171,3 +172,48 @@ def simple_hash_table():
 @pytest.fixture
 def no_collision_simple_hash_table():
     return NoCollisionSimpleHashTable()
+
+
+@pytest.fixture
+def random_list_of_values():
+    return [random.randint(0, 50) for _ in range(10)]
+
+
+@pytest.fixture
+def tree_node_with_min_value(random_list_of_values):
+    return (create_tree_from_seq(random_list_of_values), min(random_list_of_values))
+
+
+@pytest.fixture
+def tree_node_with_max_value(random_list_of_values):
+    return (create_tree_from_seq(random_list_of_values), max(random_list_of_values))
+
+
+@pytest.fixture
+def tree_node_with_sorted_list(random_list_of_values):
+    return (create_tree_from_seq(random_list_of_values), sorted(random_list_of_values))
+
+
+@pytest.fixture
+def no_left_node_non_root():
+    return create_tree_from_seq([10, 5, 7, 8, 6]).left
+
+
+@pytest.fixture
+def no_right_node_non_root():
+    return create_tree_from_seq([10, 15, 13, 14, 12]).right
+
+
+@pytest.fixture
+def all_childrens_node_long_right_non_root():
+    return create_tree_from_seq([10, 15, 13, 14, 12, 18, 20, 21, 19]).right
+
+
+@pytest.fixture
+def all_childrens_node_snake_right_non_root():
+    return create_tree_from_seq([10, 15, 13, 14, 12, 20, 25, 16, 18, 19, 17]).right
+
+
+@pytest.fixture
+def long_children_long_min_non_root():
+    return create_tree_from_seq([9, 13, 11, 10, 12, 20, 16, 25, 15, 18, 17, 19]).right
