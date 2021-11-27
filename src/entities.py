@@ -1,5 +1,6 @@
 from typing import Any, Optional
 from dataclasses import dataclass
+from src.constants import NodeColor
 
 
 class Person:
@@ -27,8 +28,17 @@ class BinaryTreeNode:
     right: Optional["BinaryTreeNode"] = None
     parent: Optional["BinaryTreeNode"] = None
 
+    @property
     def is_root(self):
         return self.parent is None
+
+    @property
+    def is_parents_left(self):
+        return self.parent.left is self
+
+    @property
+    def is_parents_right(self):
+        return not self.is_parents_left
 
     def get_root(self) -> "BinaryTreeNode":
         node = self
@@ -40,6 +50,9 @@ class BinaryTreeNode:
         root = self.get_root()
         root.left.parent = root.right.parent = node
 
+    def get_descendant(self):
+        return self.parent.parent
+
     def as_dict(self):
         result = {"value": self.value}
         if self.left is not None:
@@ -49,3 +62,9 @@ class BinaryTreeNode:
             result["right"] = self.right.as_dict()
 
         return result
+
+
+@dataclass
+class ColoredBinaryTreeNode:
+    color: NodeColor = NodeColor.RED
+

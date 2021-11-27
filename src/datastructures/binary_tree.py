@@ -52,10 +52,10 @@ def get_sorted_list_by_tree_node(node: BinaryTreeNode):
 
 
 def transplant(parent: BinaryTreeNode, child: Optional[BinaryTreeNode]):
-    if parent.is_root():
+    if parent.is_root:
         parent.set_root(child)
 
-    if parent == parent.parent.left:
+    if parent.is_parents_left:
         parent.parent.left = child
     else:
         parent.parent.right = child
