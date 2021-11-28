@@ -1,16 +1,24 @@
 from src.sorts import insert_sort
 
 
-def bucket_sort(array):
-    bucket_size = 10
-    buckets = [[] for _ in range(10)]
+def get_value_multiplier(array):
+    multipler = 1
+    max_value = max(array)
+    while max_value // multipler != 0:
+        multipler *= 10
+    return multipler
 
-    value_multiplier = 1 / bucket_size
+
+def bucket_sort(array):
+    bucket_count = 10
+    multiplier = get_value_multiplier(array)
+    buckets = [[] for _ in range(bucket_count)]
 
     for value in array:
-        buckets[int(value * value_multiplier)].append(value)
+        bucket_index = int(value / multiplier * 10)
+        buckets[bucket_index].append(value)
 
-    for i in range(bucket_size):
-        insert_sort(buckets[i])
+    for bucket in buckets:
+        insert_sort(bucket)
 
     return [value for bucket in buckets for value in bucket]
