@@ -1,33 +1,33 @@
-def get_value_by_rank(value, multiplier):
-    value_by_rank = value // multiplier
-    return value_by_rank % 10
+def calculate_count_index(value, rank):
+    return value // rank % 10
 
 
-def sort_by_multiplier(array, multiplier):
+def sort_by_rank(array, rank):
+    count_array = [0 for _ in range(10)]
     result = [None for _ in range(len(array))]
-    counter = [0 for _ in range(10)]
 
     for value in array:
-        counter[get_value_by_rank(value, multiplier)] += 1
+        count_array[calculate_count_index(value, rank)] += 1
 
-    for i in range(1, len(counter)):
-        counter[i] += counter[i - 1]
+    for i in range(1, len(count_array)):
+        count_array[i] = count_array[i] + count_array[i - 1]
 
     for value in reversed(array):
-        counter_index = get_value_by_rank(value, multiplier)
-        result_index = counter[counter_index]
-        counter[counter_index] -= 1
+        count_index = calculate_count_index(value, rank)
+        result_index = count_array[count_index] - 1
 
-        result[result_index - 1] = value
+        result[result_index] = value
+        count_array[count_index] -= 1
 
-    for i in range(len(array)):
-        array[i] = result[i]
+    return result
 
 
 def radix_sort(array):
+    multiplier = 1
     max_value = max(array)
 
-    multiplier = 1
     while max_value // multiplier > 0:
-        sort_by_multiplier(array, multiplier)
+        array = sort_by_rank(array, multiplier)
         multiplier *= 10
+
+    return array
