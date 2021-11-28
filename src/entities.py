@@ -53,6 +53,12 @@ class BinaryTreeNode:
     def get_descendant(self):
         return self.parent.parent
 
+    def get_left_uncle(self):
+        return self.get_descendant().left
+
+    def get_right_uncle(self):
+        return self.get_descendant().right
+
     def as_dict(self):
         result = {"value": self.value}
         if self.left is not None:
@@ -68,3 +74,5 @@ class BinaryTreeNode:
 class ColoredBinaryTreeNode:
     color: NodeColor = NodeColor.RED
 
+
+empty_node = BinaryTreeNode(value=None)
