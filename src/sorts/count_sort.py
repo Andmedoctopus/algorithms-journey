@@ -6,14 +6,9 @@ def count_sort(array):
         counter[value] += 1
 
     for i in range(1, len(counter)):
-        counter[i] = counter[i] + counter[i - 1]
+        counter[i] += counter[i - 1]
 
-    for i in range(len(array) - 1, -1, -1):
-        value = array[i]
-
-        result_index = counter[value]
+    for value in reversed(array):
+        result[counter[value] - 1] = value
         counter[value] -= 1
-
-        result[result_index - 1] = value
-
     return result
