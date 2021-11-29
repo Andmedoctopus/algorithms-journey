@@ -61,3 +61,27 @@ def test_find_max_subarray(max_subarray_array, max_subarray_expected):
 )
 def test_eval_rpn(input_data, expected):
     assert eval_rpn(input_data) == expected
+
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    [
+        (list(range(1, 3)), 1.5),
+        (list(range(1, 4)), 2),
+        (list(range(1, 5)), 2.5),
+        (list(range(1, 6)), 3),
+        (list(range(1, 7)), 3.5),
+        (list(range(1, 8)), 4),
+        (list(range(1, 9)), 4.5),
+        (list(range(1, 10)), 5),
+        (list(range(1, 11)), 5.5),
+        ([-1, -2], -1.5),
+        ([-1, -2, -3], -2),
+        ([-1, -2, -3, -4], -2.5),
+    ],
+)
+def test_find_median(find_median_service, input_data, expected):
+    for value in input_data:
+        find_median_service.add_value(value)
+
+    assert find_median_service.find_median() == expected

@@ -7,6 +7,7 @@ from copy import copy
 
 import pytest
 
+from src.problems import MedianFinder
 from src.entities import Person, BinaryTreeNode
 from src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
 from src.datastructures.binary_tree import create_tree_from_seq
@@ -217,3 +218,8 @@ def all_childrens_node_snake_right_non_root():
 @pytest.fixture
 def long_children_long_min_non_root():
     return create_tree_from_seq([9, 13, 11, 10, 12, 20, 16, 25, 15, 18, 17, 19]).right
+
+
+@pytest.fixture
+def find_median_service():
+    return MedianFinder()
