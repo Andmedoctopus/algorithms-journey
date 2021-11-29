@@ -1,3 +1,7 @@
+"""
+Solution to problem "Daily Temperatures"
+https://leetcode.com/problems/daily-temperatures/
+"""
 from typing import List
 from dataclasses import dataclass
 
