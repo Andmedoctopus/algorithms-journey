@@ -7,3 +7,5 @@ from .find_max_subarray_index_version import (
 from .find_max_subarray import find_max_subarray
 from .reverse_polish_notation_evaluate import eval_rpn
 from .find_median import MedianFinder
+from .lru_cache import LRUCache
+from .two_sum import two_sum

@@ -7,7 +7,7 @@ from copy import copy
 
 import pytest
 
-from src.problems import MedianFinder
+from src.problems import MedianFinder, LRUCache
 from src.entities import Person, BinaryTreeNode
 from src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
 from src.datastructures.binary_tree import create_tree_from_seq
@@ -17,7 +17,6 @@ from src.datastructures.binary_tree import create_tree_from_seq
 class TestCase:
     input_data: Any
     expected: Any
-
 
 temperature_samples = [
     TestCase(
@@ -223,3 +222,13 @@ def long_children_long_min_non_root():
 @pytest.fixture
 def find_median_service():
     return MedianFinder()
+
+
+@pytest.fixture
+def lru_cache_class():
+    return LRUCache
+
+
+@pytest.fixture
+def two_sum_testcase():
+    return TestCase({"nums":[2,7,11,15], "target":9}, [0,1])

@@ -7,6 +7,7 @@ from src.problems import (
     find_max_sub_array_less_mem,
     find_max_subarray,
     eval_rpn,
+    two_sum
 )
 
 
@@ -85,3 +86,32 @@ def test_find_median(find_median_service, input_data, expected):
         find_median_service.add_value(value)
 
     assert find_median_service.find_median() == expected
+
+
+def test_lru_cache(lru_cache_class):
+    cache = lru_cache_class(2)
+    cache.put(1,1)
+    cache.put(2,2)
+    assert cache.get(1) == 1
+
+    cache.put(3,3)
+    assert cache.get(2) == -1
+
+    cache.put(4,4)
+    assert cache.get(1) == -1
+    assert cache.get(3) == 3
+    assert cache.get(4) == 4
+
+def test_lru_cache__rewrite_keys(lru_cache_class):
+    cache = lru_cache_class(2)
+    cache.put(2,1)
+    cache.put(2,2)
+    assert cache.get(2) == 2
+
+    cache.put(1,1)
+    cache.put(4,1)
+    assert cache.get(2) == -1
+
+
+def test_two_sum(two_sum_testcase):
+    two
