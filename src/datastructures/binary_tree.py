@@ -1,4 +1,5 @@
-from typing import Sequence, Optional
+from typing import Optional, Sequence
+
 from src.entities import BinaryTreeNode
 
 

@@ -1,8 +1,9 @@
 from typing import Optional
+
 from src.constants import NodeColor
+from src.datastructures import get_tree_min
 from src.entities import BinaryTreeNode, ColoredBinaryTreeNode
 from src.entities.binary_tree import empty_node
-from src.datastructures import get_tree_min
 
 
 def rb_insert_value_to_tree(tree_node: ColoredBinaryTreeNode, value):

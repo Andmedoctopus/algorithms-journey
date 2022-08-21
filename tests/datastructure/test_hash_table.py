@@ -3,6 +3,8 @@ import pytest
 from src.exceptions import CollisionError
 
 SOME_KEY = 123
+
+
 def test_simple_hash_table__insert_value__get_value_by_key(simple_hash_table):
     value = 1234567
     simple_hash_table.insert(SOME_KEY, value)

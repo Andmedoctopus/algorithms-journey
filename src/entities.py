@@ -1,5 +1,6 @@
-from typing import Any, Optional
 from dataclasses import dataclass
+from typing import Any, Optional
+
 from src.constants import NodeColor
 
 

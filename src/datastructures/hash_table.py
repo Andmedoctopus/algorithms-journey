@@ -1,6 +1,5 @@
-from typing import Any
 from abc import ABC, abstractmethod
-
+from typing import Any
 
 from src.entities import HashTableNode
 from src.exceptions import CollisionError

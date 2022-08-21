@@ -1,15 +1,15 @@
 import ast
 import random
+from copy import copy
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from dataclasses import dataclass
-from copy import copy
 
 import pytest
 
-from src.entities import Person, BinaryTreeNode
-from src.datastructures import SimpleHashTable, NoCollisionSimpleHashTable
+from src.datastructures import NoCollisionSimpleHashTable, SimpleHashTable
 from src.datastructures.binary_tree import create_tree_from_seq
+from src.entities import BinaryTreeNode, Person
 
 
 @dataclass

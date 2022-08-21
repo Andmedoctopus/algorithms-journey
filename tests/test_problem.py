@@ -1,16 +1,15 @@
 import pytest
 
 from src.problems import (
-    temperature,
-    paths,
+    eval_rpn,
     find_celebrity,
     find_max_sub_array_less_mem,
     find_max_subarray,
-    eval_rpn,
+    paths,
+    temperature,
 )
 
-
-from .conftest import temperature_samples, generate_data_for_subarray, rpn_tokens
+from .conftest import generate_data_for_subarray, rpn_tokens, temperature_samples
 
 
 @pytest.mark.parametrize(

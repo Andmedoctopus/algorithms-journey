@@ -1,8 +1,8 @@
 from src.datastructures.binary_tree import (
+    delete_node,
+    get_sorted_list_by_tree_node,
     get_tree_max,
     get_tree_min,
-    get_sorted_list_by_tree_node,
-    delete_node,
 )
 
 

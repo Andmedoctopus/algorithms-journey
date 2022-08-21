@@ -1,14 +1,14 @@
 import pytest
 
 from src.sorts import (
-    insert_sort,
-    select_sort,
-    lm_merge_sort,
-    heap_sort,
-    quick_sort,
-    count_sort,
-    radix_sort,
     bucket_sort,
+    count_sort,
+    heap_sort,
+    insert_sort,
+    lm_merge_sort,
+    quick_sort,
+    radix_sort,
+    select_sort,
 )
 
 
