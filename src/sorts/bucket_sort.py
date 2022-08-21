@@ -1,4 +1,4 @@
-from src.sorts import insert_sort
+from src.sorts.insert_sort import insert_sort
 
 
 def get_value_multiplier(array):
