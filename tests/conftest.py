@@ -91,6 +91,30 @@ two_sums_sample = [
     ),
 ]
 
+reverse_int_sample = [
+    TestCase(
+        input_data=123,
+        expected=321,
+    ),
+    TestCase(
+        input_data=-123,
+        expected=-321,
+    ),
+    TestCase(
+        input_data=120,
+        expected=21,
+    ),
+    TestCase(
+        input_data=1534236469,
+        expected=0,
+    ),
+    TestCase(
+        input_data=1563847412,
+        expected=0,
+    ),
+
+
+]
 @pytest.fixture
 def exit_point():
     return (4, 5)

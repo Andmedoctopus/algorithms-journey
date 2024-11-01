@@ -7,10 +7,12 @@ from src.problems import (
     find_max_subarray,
     paths,
     temperature,
-    two_sum
+    two_sum,
+    reverse_int_with_str,
+    reverse_int_with_math
 )
 
-from .conftest import generate_data_for_subarray, rpn_tokens, temperature_samples, two_sums_sample
+from .conftest import generate_data_for_subarray, rpn_tokens, temperature_samples, two_sums_sample, reverse_int_sample
 
 
 @pytest.mark.parametrize(
@@ -67,3 +69,15 @@ def test_eval_rpn(input_data, expected):
 )
 def test_two_sums(input_data, expected):
     assert two_sum(*input_data) == expected
+
+@pytest.mark.parametrize(
+    "input_data, expected", ((i.input_data, i.expected) for i in reverse_int_sample)
+)
+def test_reverse_int_with_str(input_data, expected):
+    assert reverse_int_with_str(input_data) == expected
+
+@pytest.mark.parametrize(
+    "input_data, expected", ((i.input_data, i.expected) for i in reverse_int_sample)
+)
+def test_reverse_int_with_math(input_data, expected):
+    assert reverse_int_with_math(input_data) == expected
