@@ -7,9 +7,10 @@ from src.problems import (
     find_max_subarray,
     paths,
     temperature,
+    two_sum
 )
 
-from .conftest import generate_data_for_subarray, rpn_tokens, temperature_samples
+from .conftest import generate_data_for_subarray, rpn_tokens, temperature_samples, two_sums_sample
 
 
 @pytest.mark.parametrize(
@@ -60,3 +61,9 @@ def test_find_max_subarray(max_subarray_array, max_subarray_expected):
 )
 def test_eval_rpn(input_data, expected):
     assert eval_rpn(input_data) == expected
+
+@pytest.mark.parametrize(
+    "input_data, expected", ((i.input_data, i.expected) for i in two_sums_sample)
+)
+def test_two_sums(input_data, expected):
+    assert two_sum(*input_data) == expected
