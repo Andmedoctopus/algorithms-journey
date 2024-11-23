@@ -64,11 +64,13 @@ def test_find_max_subarray(max_subarray_array, max_subarray_expected):
 def test_eval_rpn(input_data, expected):
     assert eval_rpn(input_data) == expected
 
+
 @pytest.mark.parametrize(
     "input_data, expected", ((i.input_data, i.expected) for i in two_sums_sample)
 )
 def test_two_sums(input_data, expected):
     assert two_sum(*input_data) == expected
+
 
 @pytest.mark.parametrize(
     "input_data, expected", ((i.input_data, i.expected) for i in reverse_int_sample)
@@ -76,8 +78,14 @@ def test_two_sums(input_data, expected):
 def test_reverse_int_with_str(input_data, expected):
     assert reverse_int_with_str(input_data) == expected
 
+
 @pytest.mark.parametrize(
     "input_data, expected", ((i.input_data, i.expected) for i in reverse_int_sample)
 )
 def test_reverse_int_with_math(input_data, expected):
     assert reverse_int_with_math(input_data) == expected
+
+
+def test_rotate_box__small():
+    box = [["#", ".", "#"]]
+    assert rotate_box(box) == [["."], ["#"], ["#"]]
