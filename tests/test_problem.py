@@ -9,10 +9,17 @@ from src.problems import (
     temperature,
     two_sum,
     reverse_int_with_str,
-    reverse_int_with_math
+    reverse_int_with_math,
+    rotate_box,
 )
 
-from .conftest import generate_data_for_subarray, rpn_tokens, temperature_samples, two_sums_sample, reverse_int_sample
+from .conftest import (
+    generate_data_for_subarray,
+    rpn_tokens,
+    temperature_samples,
+    two_sums_sample,
+    reverse_int_sample,
+)
 
 
 @pytest.mark.parametrize(
@@ -86,6 +93,39 @@ def test_reverse_int_with_math(input_data, expected):
     assert reverse_int_with_math(input_data) == expected
 
 
-def test_rotate_box__small():
+def test_rotate_box__one_row():
     box = [["#", ".", "#"]]
     assert rotate_box(box) == [["."], ["#"], ["#"]]
+
+
+def test_rotate_box__matrix_parallel_obsacle():
+    box = [["#", ".", "*", "."], ["#", "#", "*", "."]]
+    assert rotate_box(box) == [["#", "."], ["#", "#"], ["*", "*"], [".", "."]]
+
+
+def test_rotate_box__complex():
+    box = [
+        ["#", "#", "*", ".", "*", "."],
+        ["#", "#", "#", "*", ".", "."],
+        ["#", "#", "#", ".", "#", "."],
+    ]
+    assert rotate_box(box) == [
+        [".", "#", "#"],
+        [".", "#", "#"],
+        ["#", "#", "*"],
+        ["#", "*", "."],
+        ["#", ".", "*"],
+        ["#", ".", "."],
+    ]
+
+
+def test_rotate_rotation():
+    box = [
+        ["1", "2", "3"],
+        ["4", "5", "6"],
+    ]
+    assert rotate_box(box) == [
+        ["4", "1"],
+        ["5", "2"],
+        ["6", "3"],
+    ]
