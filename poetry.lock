@@ -212,6 +212,20 @@ tomli = {version = ">=1.0.0", markers = "python_version < \"3.11\""}
 testing = ["argcomplete", "attrs (>=19.2.0)", "hypothesis (>=3.56)", "mock", "nose", "pygments (>=2.7.2)", "requests", "setuptools", "xmlschema"]
 
 [[package]]
+name = "pytest-regex"
+version = "0.2.0"
+description = "Select pytest tests with regular expressions"
+optional = false
+python-versions = ">=3.8"
+files = [
+    {file = "pytest-regex-0.2.0.tar.gz", hash = "sha256:f4076c49abece2503815c8b2e282a8fd22d330f06f9bf91d620b3ef02de7a353"},
+    {file = "pytest_regex-0.2.0-py3-none-any.whl", hash = "sha256:c97e9c49e8c7e7482bd1fa701e3a5cccd18eb78d263752e32dba4937d8cee6d9"},
+]
+
+[package.dependencies]
+pytest = ">=3.5.0"
+
+[[package]]
 name = "tomli"
 version = "2.0.2"
 description = "A lil' TOML parser"
@@ -236,4 +250,4 @@ files = [
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.8"
-content-hash = "3ccdb66f7210438212814df21d046ae5af4a9c9b90dee912673c8b964abeed9e"
+content-hash = "47c20fa196aae4d332c6e589d889e330722c6c8edf553fff21aa24bd490447ee"
