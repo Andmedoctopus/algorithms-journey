@@ -10,36 +10,28 @@ class ListNode:
         return f"ListNode(val={self.val}, next={self.next})"
 
 
-def add_two_numbers(l1: ListNode, l2: ListNode) -> ListNode:
+def add_two_numbers(l1: ListNode | None, l2: ListNode |None) -> ListNode:
     carry = 0
     prev_result = root = None
-    while True:
-        value1 = l1.val
-        value2 = l2.val
-        sum = value1 + value2 + carry
-        carry = sum // 10
-        result = ListNode(sum - 10 * carry)
+    while l1 or l2 or carry:
+        total = carry
+        if l1:
+            total += l1.val
+            l1 = l1.next
+
+        if l2:
+            total += l2.val
+            l2=l2.next
+
+        digit = total % 10
+        carry = total // 10
+        result = ListNode(digit)
 
         if prev_result is None:
             root = prev_result = result
         else:
             prev_result.next = result
             prev_result = result
-
-        if l1.next is None and l2.next is None and carry == 0:
-            break
-
-        if l1.next is None:
-            l1 = ListNode(0)
-        else:
-            l1 = l1.next
-
-        if l2.next is None:
-            l2 = ListNode(0)
-        else:
-            l2 = l2.next
-
-
 
     if root is None:
         raise ValueError
