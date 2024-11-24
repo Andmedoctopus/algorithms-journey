@@ -12,6 +12,8 @@ from src.problems import (
     reverse_int_with_math,
     rotate_box,
     max_matrix_sum,
+    add_two_numbers,
+    ListNode
 )
 
 from .conftest import (
@@ -21,6 +23,7 @@ from .conftest import (
     two_sums_sample,
     reverse_int_sample,
     max_matrix_sum_samples,
+    add_two_numbers_samples,
 )
 
 
@@ -139,3 +142,31 @@ def test_rotate_rotation():
 )
 def test_max_matrix_sum(matrix, expected):
     assert max_matrix_sum(matrix) == expected
+
+
+def convert_number_to_linked_list(number):
+    root = prev = ListNode(number[0])
+    for val in number[1:]:
+        digit = ListNode(val)
+        prev.next = digit
+        prev = digit
+    return root
+
+def convert_linked_list_to_number(ll: ListNode):
+    result = []
+    while True:
+        result.append(ll.val)
+        if ll.next is None:
+            break
+        ll = ll.next
+
+    return result
+
+@pytest.mark.parametrize(
+    "numbers, expected",
+    ((i.input_data, i.expected) for i in add_two_numbers_samples),
+)
+def test_add_two_numbers(numbers, expected):
+    number1, number2 = numbers
+    result = add_two_numbers(convert_number_to_linked_list(number1), convert_number_to_linked_list(number2))
+    assert convert_linked_list_to_number(result) == expected

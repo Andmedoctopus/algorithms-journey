@@ -10,6 +10,7 @@ import pytest
 from src.datastructures import NoCollisionSimpleHashTable, SimpleHashTable
 from src.datastructures.binary_tree import create_tree_from_seq
 from src.entities import BinaryTreeNode, Person
+from src.problems import ListNode
 
 
 @dataclass
@@ -270,4 +271,15 @@ max_matrix_sum_samples = [
         expected=4,
     ),
     TestCase(input_data=[[1, 2, 3], [-1, -2, -3], [1, 2, 3]], expected=16),
+]
+
+
+add_two_numbers_samples = [
+    TestCase(
+        input_data=[[2,4,3], [5,6,4]],
+        expected=[7,0,8],
+    ),
+    TestCase(input_data=[[0], [0]], expected=[0]),
+    TestCase(input_data=[[9,9,9,9], [9,9]], expected=[8,9,0,0,1]),
+    TestCase(input_data=[[9,9,9,9,9,9,9], [9,9,9,9]], expected=[8,9,9,9,0,0,0,1]),
 ]
