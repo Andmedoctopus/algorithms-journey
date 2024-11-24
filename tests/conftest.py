@@ -262,3 +262,12 @@ def all_childrens_node_snake_right_non_root():
 @pytest.fixture
 def long_children_long_min_non_root():
     return create_tree_from_seq([9, 13, 11, 10, 12, 20, 16, 25, 15, 18, 17, 19]).right
+
+
+max_matrix_sum_samples = [
+    TestCase(
+        input_data=[[1, -1], [-1, 1]],
+        expected=4,
+    ),
+    TestCase(input_data=[[1, 2, 3], [-1, -2, -3], [1, 2, 3]], expected=16),
+]

@@ -11,6 +11,7 @@ from src.problems import (
     reverse_int_with_str,
     reverse_int_with_math,
     rotate_box,
+    max_matrix_sum,
 )
 
 from .conftest import (
@@ -19,6 +20,7 @@ from .conftest import (
     temperature_samples,
     two_sums_sample,
     reverse_int_sample,
+    max_matrix_sum_samples,
 )
 
 
@@ -129,3 +131,11 @@ def test_rotate_rotation():
         ["5", "2"],
         ["6", "3"],
     ]
+
+
+@pytest.mark.parametrize(
+    "matrix, expected",
+    ((i.input_data, i.expected) for i in max_matrix_sum_samples),
+)
+def test_max_matrix_sum(matrix, expected):
+    assert max_matrix_sum(matrix) == expected
