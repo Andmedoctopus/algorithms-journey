@@ -17,6 +17,7 @@ from src.problems import (
     phone_letter_combination,
 )
 
+from .five_digits_words import five_digits_words
 from .conftest import (
     TestCase,
     generate_data_for_subarray,
@@ -189,6 +190,10 @@ def test_add_two_numbers(numbers, expected):
             ),
             TestCase(input_data="", expected=[]),
             TestCase(input_data="2", expected=["a", "b", "c"]),
+            TestCase(
+                input_data="263734",
+                expected=five_digits_words,
+            ),
         ]
     ),
 )

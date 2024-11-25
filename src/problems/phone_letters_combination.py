@@ -11,11 +11,11 @@ buttons = {
 }
 
 
-def accumulate(x, init):
+def accumulate(letters, combinations):
     result = []
-    for j in x:
-        for i in init:
-            result.append(i + j)
+    for combination_word in combinations:
+        for letter in letters:
+            result.append(combination_word + letter)
     return result
 
 
