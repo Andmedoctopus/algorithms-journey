@@ -10,7 +10,7 @@ class ListNode:
         return f"ListNode(val={self.val}, next={self.next})"
 
 
-def add_two_numbers(l1: ListNode | None, l2: ListNode |None) -> ListNode:
+def add_two_numbers(l1: ListNode | None, l2: ListNode | None) -> ListNode:
     carry = 0
     prev_result = root = None
     while l1 or l2 or carry:
@@ -21,7 +21,7 @@ def add_two_numbers(l1: ListNode | None, l2: ListNode |None) -> ListNode:
 
         if l2:
             total += l2.val
-            l2=l2.next
+            l2 = l2.next
 
         digit = total % 10
         carry = total // 10

@@ -276,10 +276,13 @@ max_matrix_sum_samples = [
 
 add_two_numbers_samples = [
     TestCase(
-        input_data=[[2,4,3], [5,6,4]],
-        expected=[7,0,8],
+        input_data=[[2, 4, 3], [5, 6, 4]],
+        expected=[7, 0, 8],
     ),
     TestCase(input_data=[[0], [0]], expected=[0]),
-    TestCase(input_data=[[9,9,9,9], [9,9]], expected=[8,9,0,0,1]),
-    TestCase(input_data=[[9,9,9,9,9,9,9], [9,9,9,9]], expected=[8,9,9,9,0,0,0,1]),
+    TestCase(input_data=[[9, 9, 9, 9], [9, 9]], expected=[8, 9, 0, 0, 1]),
+    TestCase(
+        input_data=[[9, 9, 9, 9, 9, 9, 9], [9, 9, 9, 9]],
+        expected=[8, 9, 9, 9, 0, 0, 0, 1],
+    ),
 ]
