@@ -13,10 +13,12 @@ from src.problems import (
     rotate_box,
     max_matrix_sum,
     add_two_numbers,
-    ListNode
+    ListNode,
+    phone_letter_combination,
 )
 
 from .conftest import (
+    TestCase,
     generate_data_for_subarray,
     rpn_tokens,
     temperature_samples,
@@ -152,6 +154,7 @@ def convert_number_to_linked_list(number):
         prev = digit
     return root
 
+
 def convert_linked_list_to_number(ll: ListNode):
     result = []
     while True:
@@ -162,11 +165,32 @@ def convert_linked_list_to_number(ll: ListNode):
 
     return result
 
+
 @pytest.mark.parametrize(
     "numbers, expected",
     ((i.input_data, i.expected) for i in add_two_numbers_samples),
 )
 def test_add_two_numbers(numbers, expected):
     number1, number2 = numbers
-    result = add_two_numbers(convert_number_to_linked_list(number1), convert_number_to_linked_list(number2))
+    result = add_two_numbers(
+        convert_number_to_linked_list(number1), convert_number_to_linked_list(number2)
+    )
     assert convert_linked_list_to_number(result) == expected
+
+
+@pytest.mark.parametrize(
+    "digits, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(
+                input_data="23",
+                expected=["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"],
+            ),
+            TestCase(input_data="", expected=[]),
+            TestCase(input_data="2", expected=["a", "b", "c"]),
+        ]
+    ),
+)
+def test_phone_letter_combination(digits, expected):
+    assert set(phone_letter_combination(digits)) == set(expected)
