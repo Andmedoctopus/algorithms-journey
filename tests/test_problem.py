@@ -20,7 +20,7 @@ from src.problems import (
 )
 
 from .five_digits_words import five_digits_words
-from .data.shortest_distance_after_queriest_data import big_queries
+from .data.shortest_distance_after_queriest_data import big_queries, big_query_expected
 from .conftest import (
     TestCase,
     generate_data_for_subarray,
@@ -241,7 +241,7 @@ def test_find_champoin_ii(input_data, expected):
                     500,
                     big_queries,
                 ),
-                expected=[1, 2, 3],
+                expected=big_query_expected,
             ),
         ]
     ),
