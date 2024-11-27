@@ -13,3 +13,4 @@ from .max_matrix_sum import max_matrix_sum
 from .add_two_numbers import add_two_numbers, ListNode
 from .phone_letters_combination import phone_letter_combination
 from .find_champion_ii import find_champion_ii
+from .shortest_distance_after_queries import shortest_distance_after_queries
