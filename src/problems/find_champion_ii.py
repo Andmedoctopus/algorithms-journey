@@ -1,4 +1,5 @@
-#https://leetcode.com/problems/find-champion-ii/
+# https://leetcode.com/problems/find-champion-ii/
+
 
 def find_champion_ii(n: int, edges: list[list[int]]) -> int:
     if n == 1:
@@ -13,7 +14,6 @@ def find_champion_ii(n: int, edges: list[list[int]]) -> int:
         seen = seen.union({stronger, weaker})
         strong.add(stronger)
         weak.add(weaker)
-
 
     champion = strong - weak
     if n > len(seen) or len(champion) > 1:
