@@ -15,6 +15,7 @@ from src.problems import (
     add_two_numbers,
     ListNode,
     phone_letter_combination,
+    find_champion_ii
 )
 
 from .five_digits_words import five_digits_words
@@ -199,3 +200,23 @@ def test_add_two_numbers(numbers, expected):
 )
 def test_phone_letter_combination(digits, expected):
     assert set(phone_letter_combination(digits)) == set(expected)
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(
+                input_data=(3, [[0,1],[1,2]]),
+                expected=0,
+            ),
+            TestCase(input_data=(4, [[0,2],[1,3],[1,2]]), expected=-1),
+            TestCase(input_data=(1, []), expected=0),
+            TestCase(input_data=(2, []), expected=-1),
+            TestCase(input_data=(3, [[0,1]]), expected=-1),
+            TestCase(input_data=(3, [[0,2],[1,0]]), expected=1),
+        ]
+    ),
+)
+def test_find_champoin_ii(input_data, expected):
+    assert find_champion_ii(*input_data) == expected
