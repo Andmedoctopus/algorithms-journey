@@ -17,6 +17,7 @@ from src.problems import (
     phone_letter_combination,
     find_champion_ii,
     shortest_distance_after_queries,
+    check_if_n_and_its_double_exists,
 )
 
 from .five_digits_words import five_digits_words
@@ -248,3 +249,24 @@ def test_find_champoin_ii(input_data, expected):
 )
 def test_shortest_distance_after_queries(input_data, expected):
     assert shortest_distance_after_queries(*input_data) == expected
+
+
+@pytest.mark.parametrize(
+    "array, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(
+                input_data=[10, 2, 5, 3],
+                expected=True,
+            ),
+            TestCase(input_data=[3, 1, 7, 11], expected=False),
+            TestCase(input_data=[7, 1, 14, 11], expected=True),
+            TestCase(input_data=[4, -7, 11, 4, 18], expected=False),
+            TestCase(input_data=[0, 0], expected=True),
+        ]
+    ),
+)
+def test_check_if_n_and_its_double_exists(array, expected):
+    print(array, expected)
+    assert check_if_n_and_its_double_exists(array) == expected
