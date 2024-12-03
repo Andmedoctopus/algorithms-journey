@@ -18,6 +18,7 @@ from src.problems import (
     find_champion_ii,
     shortest_distance_after_queries,
     check_if_n_and_its_double_exists,
+    add_spaces_to_string,
 )
 
 from .five_digits_words import five_digits_words
@@ -268,5 +269,27 @@ def test_shortest_distance_after_queries(input_data, expected):
     ),
 )
 def test_check_if_n_and_its_double_exists(array, expected):
-    print(array, expected)
     assert check_if_n_and_its_double_exists(array) == expected
+
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(
+                input_data=("EnjoyYourCoffee", [5, 9]), expected="Enjoy Your Coffee"
+            ),
+            TestCase(
+                input_data=("LeetcodeHelpsMeLearn", [8, 13, 15]),
+                expected="Leetcode Helps Me Learn",
+            ),
+            TestCase(
+                input_data=("icodeinpython", [1, 5, 7, 9]), expected="i code in py thon"
+            ),
+            TestCase(input_data=("spacing", list(range(7))), expected=" s p a c i n g"),
+        ]
+    ),
+)
+def test_add_spaces_to_string(input_data, expected):
+    assert add_spaces_to_string(*input_data) == expected
