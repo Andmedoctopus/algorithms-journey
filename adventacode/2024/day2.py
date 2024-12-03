@@ -6,6 +6,17 @@ def get_reports():
     with open('day2.txt') as f:
         return [[int(j) for j in i.split()] for i in f.readlines()]
 
+def example_data():
+    example = """
+    7 6 4 2 1
+    1 2 7 8 9
+    9 7 6 2 1
+    1 3 2 4 5
+    8 6 4 4 1
+    1 3 6 7 9
+    """
+    return [[int(j) for j in i.split()] for i in example.strip().split('\n')]
+
 def main():
     reports = get_reports()
     safe_repots = 0
