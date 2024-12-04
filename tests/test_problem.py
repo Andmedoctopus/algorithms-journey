@@ -19,6 +19,7 @@ from src.problems import (
     shortest_distance_after_queries,
     check_if_n_and_its_double_exists,
     add_spaces_to_string,
+    can_make_subsequence,
 )
 
 from .five_digits_words import five_digits_words
@@ -293,3 +294,18 @@ def test_check_if_n_and_its_double_exists(array, expected):
 )
 def test_add_spaces_to_string(input_data, expected):
     assert add_spaces_to_string(*input_data) == expected
+
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(input_data=("abc", "ad"), expected=True),
+            TestCase(input_data=("zc", "ad"), expected=True),
+            TestCase(input_data=("ab", "d"), expected=False),
+        ]
+    ),
+)
+def test_can_make_subsequence(input_data, expected):
+    assert can_make_subsequence(*input_data) == expected
