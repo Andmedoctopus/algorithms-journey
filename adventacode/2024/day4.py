@@ -8,7 +8,7 @@ def get_data():
         return f.readlines()
 
 
-def get_example_data() -> list[str]:
+def get_example_data_part1() -> list[str]:
     return """
 MMMSXXMASM
 MSAMXMSMSA
@@ -20,6 +20,21 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX
+    """.split()
+
+
+def get_example_data_part2() -> list[str]:
+    return """
+.M.S......
+..A..MSMS.
+.M.S.MAA..
+..A.ASMSM.
+.M.S.M....
+..........
+S.S.S.S.S.
+.A.A.A.A..
+M.M.M.M.M.
+..........
     """.split()
 
 
@@ -38,13 +53,21 @@ mxmxaXMASx
     """.split()
 
 
-def mini_example():
+def mini_example_part1():
     return """
 ..X...
 .SAMX.
 .A..A.
 XMAS.S
 .X....
+    """.split()
+
+
+def mini_example_part2():
+    return """
+M.S.M.M.S.M.S.S
+.A...A...A...A.
+M.S.S.S.S.M.M.M
     """.split()
 
 
@@ -88,25 +111,52 @@ def part1():
     inverted_matrix = data[::-1]
 
     total += sum(conunt_in_line(line) for line in data)
-    print("Found in line: ", total)
     total += sum(conunt_in_line(line[::-1]) for line in data)
-    print("Found in backline: ", total)
     total += count_diagonal(data)
-    print("Found in diagonal: ", total)
     total += count_diagonal([i[::-1] for i in data])
-    print("Found in inverted diagonal: ", total)
     total += count_diagonal(inverted_matrix)
-    print("Found in inverted matrix diagonal: ", total)
     total += count_diagonal([i[::-1] for i in inverted_matrix])
-    print("Found in inverted matrix inverted diagonal: ", total)
     total += count_vertical(data)
-    print("Found in vertical: ", total)
     total += count_vertical(inverted_matrix)
     print(f"Part 1 Answer: {total}")
 
 
+def search_X_MAS(matrix):
+    total = 0
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            diagonal = []
+            inverse_diagonal = []
+            for word in ("MAS", "SAM"):
+                diagonal.append(
+                    all(
+                        letter_exits(letter, matrix, i + gap, j + gap)
+                        for gap, letter in enumerate(word)
+                    )
+                )
+                inverse_diagonal.append(
+                    all(
+                        letter_exits(letter, matrix, i + i_shift, j + j_shift)
+                        for letter, i_shift, j_shift in zip(
+                            word, range(3), range(2, -1, -1)
+                        )
+                    )
+                )
+
+            if any(diagonal) and any(inverse_diagonal):
+                total += 1
+    return total
+
+
+def part2():
+    data = get_data()
+    total = search_X_MAS(data)
+    print(f"Part 2 Answer: {total}")
+
+
 def main():
     part1()
+    part2()
 
 
 if __name__ == "__main__":
