@@ -1,5 +1,6 @@
 """
 --- Day 5: Print Queue ---
+278 - too low
 """
 
 from collections import defaultdict
@@ -62,6 +63,7 @@ def part1():
     for before, after in rules:
         rule_map[before].append(after)
 
+    good = []
     result = 0
     for update in updates:
         seen = set()
@@ -73,13 +75,46 @@ def part1():
                     break
             seen.add(num)
         if valid:
+            good.append(update)
             result += update[len(update) // 2]
 
     print(f"Part 1 Answer: {result}")
 
 
+def get_invalid_index(update, rule_map) -> None | int:
+    seen = set()
+    for i, num in enumerate(update):
+        for before in rule_map[num]:
+            if before in seen:
+                return i
+        seen.add(num)
+    return None
+
+
+def part2():
+    rules, updates = get_input(puzzle_input())
+
+    rule_map = defaultdict(list)
+    for before, after in rules:
+        rule_map[before].append(after)
+
+    invalid = []
+    for update in updates:
+        if get_invalid_index(update, rule_map) is not None:
+            invalid.append(update)
+
+    result = 0
+    for update in invalid:
+        while (i := get_invalid_index(update, rule_map)) is not None:
+            update.insert(i - 1, update.pop(i))
+        result += update[len(update) // 2]
+
+    print(f"Part 2 Answer: {result}")
+
+
 def main():
     part1()
+    part2()
 
 
 if __name__ == "__main__":
