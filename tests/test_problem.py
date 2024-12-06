@@ -20,9 +20,11 @@ from src.problems import (
     check_if_n_and_its_double_exists,
     add_spaces_to_string,
     can_make_subsequence,
+    max_ints_from_range,
 )
 
 from .five_digits_words import five_digits_words
+from .data.max_int_from_range import array as max_int_array
 from .data.shortest_distance_after_queriest_data import big_queries, big_query_expected
 from .conftest import (
     TestCase,
@@ -309,3 +311,19 @@ def test_add_spaces_to_string(input_data, expected):
 )
 def test_can_make_subsequence(input_data, expected):
     assert can_make_subsequence(*input_data) == expected
+
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(input_data=([1, 6, 5], 5, 6), expected=2),
+            TestCase(input_data=([1, 2, 3, 4, 5, 6, 7], 8, 1), expected=0),
+            TestCase(input_data=([11], 7, 50), expected=7),
+            TestCase(input_data=(max_int_array, 5080, 14), expected=4),
+        ]
+    ),
+)
+def test_max_ints_from_range(input_data, expected):
+    assert max_ints_from_range(*input_data) == expected
