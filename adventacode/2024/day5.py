@@ -106,7 +106,7 @@ def part2():
     result = 0
     for update in invalid:
         while (i := get_invalid_index(update, rule_map)) is not None:
-            update[i] ,update[i - 1] = update[i - 1], update[i]
+            update[i], update[i - 1] = update[i - 1], update[i]
         result += update[len(update) // 2]
 
     print(f"Part 2 Answer: {result}")
