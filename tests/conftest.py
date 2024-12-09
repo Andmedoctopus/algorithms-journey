@@ -286,3 +286,15 @@ add_two_numbers_samples = [
         expected=[8, 9, 9, 9, 0, 0, 0, 1],
     ),
 ]
+
+
+def get_special_array_data():
+    with open(Path("tests/data/special_array.txt").absolute()) as f:
+        raw_nums, raw_queries = f.read().split()
+        nums = eval(raw_nums)
+        queries = eval(raw_queries)
+        must_be_true = [9599, 30250, 33444]
+        return TestCase(
+            input_data=(nums, queries),
+            expected=[i in must_be_true for i in range(len(queries))],
+        )

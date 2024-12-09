@@ -21,6 +21,7 @@ from src.problems import (
     add_spaces_to_string,
     can_make_subsequence,
     max_ints_from_range,
+    is_array_special,
 )
 
 from .five_digits_words import five_digits_words
@@ -35,6 +36,7 @@ from .conftest import (
     reverse_int_sample,
     max_matrix_sum_samples,
     add_two_numbers_samples,
+    get_special_array_data,
 )
 
 
@@ -327,3 +329,22 @@ def test_can_make_subsequence(input_data, expected):
 )
 def test_max_ints_from_range(input_data, expected):
     assert max_ints_from_range(*input_data) == expected
+
+
+@pytest.mark.parametrize(
+    "input_data, expected",
+    (
+        (i.input_data, i.expected)
+        for i in [
+            TestCase(input_data=([3, 4, 1, 2, 6], [[0, 4]]), expected=[False]),
+            TestCase(
+                input_data=([4, 3, 1, 6], [[0, 2], [2, 3]]), expected=[False, True]
+            ),
+            get_special_array_data(),
+        ]
+    ),
+)
+def test_special_array_ii(input_data, expected):
+    assert is_array_special(*input_data) == expected
+
+
