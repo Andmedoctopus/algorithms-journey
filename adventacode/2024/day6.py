@@ -2,7 +2,13 @@
 --- Day 6: Guard Gallivant ---
 
 5176 -- too low
+
+part 2
+1690 -- too high
+1686
 """
+import os
+from multiprocessing import Pool, cpu_count
 from pprint import pformat, pprint
 from copy import deepcopy
 import logging
@@ -86,32 +92,19 @@ def find_exit(data):
     if pointer is None:
         raise ValueError("Can't find pointer on the map")
 
-    path_matched = {}
+    visited = [[0 for _ in row] for row in data]
     loop = False
     i, j = pointer
-    tries = 0
+    last_opstacles = [None, None]
     while True:
-        tries += 1
-        if tries > 150_000:
-            write_map_to_file(data)
-            raise ValueError
-
         data[i][j] = "X"
-        path_lenght = get_path_in_front(data, direction, (i, j))
-        log.debug("Path info")
-        log.debug(path_lenght)
-        log.debug(path_matched)
-        if path_lenght > 1:
-            path = path_matched.get(direction, 0)
-            if path == path_lenght:
-                log.debug("Detected a Loop")
-                loop = True
-                break
-            if path_lenght > path:
-                path_matched[direction] = path_lenght
-
+        ops_i, ops_j = last_opstacles
+        if (ops_i is not None and ops_j is not None) and visited[ops_i][ops_j] > 4:
+            loop = True
+            break
         log.debug("direction %s", direction)
         log.debug("position %d %d", i, j)
+        log.debug(data[i][j])
         if SHOW_MAP:
             log.debug("\n" + pformat(data))
         match direction:
@@ -119,28 +112,36 @@ def find_exit(data):
                 if i + 1 == len(data):
                     break
                 if data[i + 1][j] == "#":
+                    last_opstacles = [i + 1, j]
                     direction = turn_right(direction)
+                    visited[i + 1][j] += 1
                 else:
                     i += 1
             case "top":
                 if i - 1 < 0:
                     break
                 if data[i - 1][j] == "#":
+                    last_opstacles = [i - 1, j]
                     direction = turn_right(direction)
+                    visited[i - 1][j] += 1
                 else:
                     i -= 1
             case "right":
                 if j + 1 == len(data[0]):
                     break
                 if data[i][j + 1] == "#":
+                    last_opstacles = [i, j + 1]
                     direction = turn_right(direction)
+                    visited[i][j + 1] += 1
                 else:
                     j += 1
             case "left":
                 if j - 1 < 0:
                     break
                 if data[i][j - 1] == "#":
+                    last_opstacles = [i, j - 1]
                     direction = turn_right(direction)
+                    visited[i][j - 1] += 1
                 else:
                     j -= 1
     return data, loop
@@ -156,13 +157,12 @@ def part1():
     log.info(f"Part 1 Answer: {result}")
 
 
-def part2():
-    data = get_example_data()
-    data = get_input_data()
-    data = convert_to_array(data)
-    virgin_data = deepcopy(data)
-    loops = 0
+def check_if_has_loop(data) -> bool:
+    return find_exit(data)[1]
 
+
+def generate_possible_map(data):
+    virgin_data = deepcopy(data)
     for i in range(len(data)):
         for j in range(len(data[0])):
             data = deepcopy(virgin_data)
@@ -171,9 +171,16 @@ def part2():
 
             data[i][j] = "#"
 
-            _, loop = find_exit(data)
-            if loop:
-                loops += 1
+            yield data
+
+def part2():
+    #data = get_example_data()
+    data = get_input_data()
+    data = convert_to_array(data)
+
+    with Pool(processes=cpu_count()) as cpu_pool:
+        loops = sum(cpu_pool.imap_unordered(check_if_has_loop, generate_possible_map(data)))
+
     log.info("Part 2 Answer: %d", loops)
 
 
