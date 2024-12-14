@@ -18,9 +18,11 @@ log = logging.getLogger(__name__)
 
 SHOW_MAP = False
 
+
 def write_map_to_file(data):
-     with open('map.txt', 'w') as f:
-         f.write('\n'.join(''.join(row) for row in data))
+    with open("map.txt", "w") as f:
+        f.write("\n".join("".join(row) for row in data))
+
 
 def get_example_data():
     return """....#.....
@@ -35,9 +37,11 @@ def get_example_data():
 ......#...
 """
 
+
 def get_input_data():
-    with open('day6.txt') as f:
+    with open("day6.txt") as f:
         return f.read()
+
 
 def convert_to_array(data: str) -> list[list[str]]:
     return [[i for i in row] for row in data.split()]
@@ -46,6 +50,7 @@ def convert_to_array(data: str) -> list[list[str]]:
 def turn_right(direction):
     flow = ["top", "right", "bottom", "left"]
     return flow[(flow.index(direction) + 1) % len(flow)]
+
 
 def get_path_in_front(data, direction, current_position):
     i, j = current_position
@@ -75,7 +80,6 @@ def get_path_in_front(data, direction, current_position):
             break
 
     return lenght
-
 
 
 def find_exit(data):
@@ -146,6 +150,7 @@ def find_exit(data):
                     j -= 1
     return data, loop
 
+
 def part1():
     data = get_input_data()
     data = convert_to_array(data)
@@ -173,21 +178,22 @@ def generate_possible_map(data):
 
             yield data
 
+
 def part2():
-    #data = get_example_data()
     data = get_input_data()
     data = convert_to_array(data)
 
     with Pool(processes=cpu_count()) as cpu_pool:
-        loops = sum(cpu_pool.imap_unordered(check_if_has_loop, generate_possible_map(data)))
+        loops = sum(
+            cpu_pool.imap_unordered(check_if_has_loop, generate_possible_map(data))
+        )
 
     log.info("Part 2 Answer: %d", loops)
 
 
-
 def main():
     log.setLevel(logging.DEBUG)
-    #part1()
+    part1()
     part2()
 
 
