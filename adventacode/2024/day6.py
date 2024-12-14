@@ -82,26 +82,26 @@ def get_path_in_front(data, direction, current_position):
     return lenght
 
 
-def find_exit(data):
-    pointer = None
-    direction = "top"
+def find_pointer(data):
     for i, row in enumerate(data):
         for j, value in enumerate(row):
             if value == "^":
-                pointer = [i, j]
-                break
-        if pointer is not None:
-            break
+                return [i, j]
+    raise ValueError("Can't find pointer on the map")
 
+
+def find_exit(data, pointer=None, mark_passed=False):
+    direction = "top"
     if pointer is None:
-        raise ValueError("Can't find pointer on the map")
+        pointer = find_pointer(data)
 
     visited = [[0 for _ in row] for row in data]
     loop = False
     i, j = pointer
     last_opstacles = [None, None]
     while True:
-        data[i][j] = "X"
+        if mark_passed:
+            data[i][j] = "X"
         ops_i, ops_j = last_opstacles
         if (ops_i is not None and ops_j is not None) and visited[ops_i][ops_j] > 4:
             loop = True
@@ -154,7 +154,7 @@ def find_exit(data):
 def part1():
     data = get_input_data()
     data = convert_to_array(data)
-    data, _ = find_exit(data)
+    data, _ = find_exit(data, mark_passed=True)
 
     if SHOW_MAP:
         log.debug("\n" + pformat(data))
@@ -162,8 +162,8 @@ def part1():
     log.info(f"Part 1 Answer: {result}")
 
 
-def check_if_has_loop(data) -> bool:
-    return find_exit(data)[1]
+def check_if_has_loop(data, pointer=None) -> bool:
+    return find_exit(data, pointer)[1]
 
 
 def generate_possible_map(data):
@@ -173,10 +173,26 @@ def generate_possible_map(data):
             data = deepcopy(virgin_data)
             if data[i][j] in ["#", "^"]:
                 continue
-
             data[i][j] = "#"
 
             yield data
+
+
+def one_cpu_solution():
+    data = get_input_data()
+    data = convert_to_array(data)
+
+    pointer = find_pointer(data)
+    loops = 0
+    for i in range(len(data)):
+        for j in range(len(data[0])):
+            if data[i][j] in ["#", "^"]:
+                continue
+            data[i][j] = "#"
+
+            if check_if_has_loop(data, pointer):
+                loops += 1
+            data[i][j] = "."
 
 
 def part2():
@@ -192,9 +208,10 @@ def part2():
 
 
 def main():
-    log.setLevel(logging.DEBUG)
+    log.setLevel(logging.INFO)
     part1()
-    part2()
+    # part2()
+    one_cpu_solution()
 
 
 if __name__ == "__main__":
