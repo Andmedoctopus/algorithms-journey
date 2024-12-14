@@ -36,11 +36,7 @@ def turn_right(direction):
     flow = ["top", "right", "bottom", "left"]
     return flow[(flow.index(direction) + 1) % len(flow)]
 
-
-def part1():
-    data = get_input_data()
-    data = convert_to_array(data)
-
+def find_exit(data):
     pointer = None
     direction = "top"
     for i, row in enumerate(data):
@@ -88,17 +84,17 @@ def part1():
                     direction = turn_right(direction)
                 else:
                     j -= 1
+    return data
+
+def part1():
+    data = get_input_data()
+    data = convert_to_array(data)
+    data = find_exit(data)
 
     if SHOW_MAP:
         log.debug("\n" + pformat(data))
-    with open('map.txt', 'w') as f:
-        f.write('\n'.join(''.join(row) for row in data))
     result = sum(1 for row in data for i in row if i == "X")
     log.info(f"Part 1 Answer: {result}")
-
-
-def try_to_find_loop(data):
-    pass
 
 def part2():
     data = get_example_data()
