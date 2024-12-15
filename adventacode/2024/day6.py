@@ -7,7 +7,6 @@ part 2
 1690 -- too high
 1686
 """
-import os
 from multiprocessing import Pool, cpu_count
 from pprint import pformat, pprint
 from copy import deepcopy
@@ -195,6 +194,7 @@ def one_cpu_solution():
             data[i][j] = "."
 
     log.info("Part 2 Answer: %d", loops)
+
 
 def part2():
     data = get_input_data()
