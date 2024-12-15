@@ -194,6 +194,7 @@ def one_cpu_solution():
                 loops += 1
             data[i][j] = "."
 
+    log.info("Part 2 Answer: %d", loops)
 
 def part2():
     data = get_input_data()
