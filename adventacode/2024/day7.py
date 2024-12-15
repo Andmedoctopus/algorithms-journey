@@ -7,7 +7,7 @@ import logging
 from dataclasses import dataclass
 from itertools import product
 
-logging.basicConfig()
+logging.basicConfig(handlers=[logging.FileHandler("day7.log"), logging.StreamHandler()])
 log = logging.getLogger(__name__)
 
 
@@ -37,6 +37,7 @@ def get_example_data():
 
 def part1():
     data = get_input_data()
+    #data = get_example_data()
 
     equations = []
     for line in data.strip().split("\n"):
@@ -46,22 +47,25 @@ def part1():
     result = 0
     for equation in equations:
         for signs in product(*[['+', '*'] for _ in range(len(equation.nums) - 1)]):
-            check = []
-            for i, sign in enumerate(signs):
-                check.extend([equation.nums[i], sign])
-                if i == len(signs) - 1:
-                    check.append(equation.nums[-1])
-            log.debug("Expression check: %s", check)
-            expression = ' '.join(str(i) for i in check)
-            expression_res = eval(expression)
-            log.debug("Expression: %s = %d", expression, expression_res)
-            if equation.expect == expression_res:
-                log.debug("Valid Expression: %s", expression)
-                result += expression_res
+            prev = equation.nums[0]
+            full_expression = str(equation.nums[0])
+            for i, sign in enumerate(signs, 1):
+                expression = f"{prev} {sign} {equation.nums[i]}"
+                prev = eval(expression)
+                log.debug("Expression: %s", expression)
+                log.debug("Expression result: %d", prev)
+                full_expression += f" {sign} {equation.nums[i]}"
+
+            log.debug("Full expression %s", full_expression)
+            if equation.expect == prev:
+                log.debug("Valid expression %s = %d", full_expression, equation.expect)
+                result += prev
+                break
 
     log.info(f"Part 1 Answer: {result}")
 
 def main():
+    #log.setLevel(logging.DEBUG)
     log.setLevel(logging.INFO)
     part1()
 
