@@ -68,6 +68,7 @@ def get_example_2_data():
 ............
     """.strip()
 
+
 def get_example_3_data():
     return """
 T.........
@@ -81,6 +82,7 @@ T.........
 ..........
 ..........
     """.strip()
+
 
 def get_example_4_data():
     return """
@@ -97,6 +99,7 @@ def get_example_4_data():
 ............
 ............
     """.strip()
+
 
 def show_map(data: list[list[str]]):
     # log.debug("\n" + pformat(data))
@@ -182,7 +185,6 @@ def part1():
 
 def part2():
     data = get_input_data("day8.txt")
-    data = get_example_4_data()
     data = convert_to_array(data)
 
     nodes = get_all_nodes(data)
@@ -190,69 +192,51 @@ def part2():
     width = len(data)
     height = len(data[0])
 
-    result = 0
-    processed = set()
     antena_map = deepcopy(data)
     only_antinodes_map = deepcopy(data)
     located_antinodes = set()
-    for _, coordinates in nodes.items():
+    log.debug("Nodes %s", len(nodes))
+    for node, coordinates in nodes.items():
+        log.debug("Coordinates %s", len(coordinates))
+        log.info("%s:%d", node, len(coordinates))
         for from_node, to_node in permutations(coordinates, 2):
-            if (from_node, to_node) in processed:
-                log.debug("Skipping nodes: %s %s", from_node, to_node)
-                continue
 
             log.debug("From node: %s", from_node)
             log.debug("To node: %s", to_node)
             delta = from_node - to_node
             antinodes = []
 
-            non_inv = from_node + delta
+            non_inv = from_node
             while not out_of_field(non_inv, width, height):
                 log.debug("Adding non inv antinode %s", non_inv)
                 antinodes.append(non_inv)
                 non_inv = non_inv + delta
 
-            inv = from_node + delta
+            inv = from_node
             while not out_of_field(inv, width, height):
                 log.debug("Adding inv antinode %s", inv)
                 antinodes.append(inv)
                 inv = inv + delta.inv()
 
             for antinode in antinodes:
-                is_out_of_field = out_of_field(antinode, width, height)
+                if antena_map[antinode.x][antinode.y] == ".":
+                    antena_map[antinode.x][antinode.y] = "#"
+                    only_antinodes_map[antinode.x][antinode.y] = "#"
+                else:
+                    antena_map[antinode.x][antinode.y] = chr(
+                        ord(antena_map[antinode.x][antinode.y]) + 1
+                    )
 
-                log.debug("Possible antinode: %s", antinode)
-                log.debug("Is antinode out of field: %r", is_out_of_field)
-
-                if not is_out_of_field:
-                    log.debug("Antinode value: %s", data[antinode.x][antinode.y])
-
-                if (
-                    not is_out_of_field
-                    and antinode not in located_antinodes
-                ):
-                    if antena_map[antinode.x][antinode.y] == ".":
-                        antena_map[antinode.x][antinode.y] = "#"
-                        only_antinodes_map[antinode.x][antinode.y] = "#"
-                    else:
-                        antena_map[antinode.x][antinode.y] = chr(
-                            ord(antena_map[antinode.x][antinode.y]) + 1
-                        )
-
-                    located_antinodes.add(antinode)
-                    result += 1
-                processed = processed.union(
-                    {(from_node, to_node), (to_node, from_node)}
-                )
-                log.debug("Processed %s", processed)
+                located_antinodes.add(antinode)
 
     show_map(antena_map)
     show_map(only_antinodes_map)
-    log.info("Part 2 result: %d", result)
+    log.info("Part 2 result: %d", len(located_antinodes))
+
 
 def main():
-    log.setLevel(logging.DEBUG)
-    part1()
+    log.setLevel(logging.INFO)
+    # part1()
     part2()
 
 
