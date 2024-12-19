@@ -132,7 +132,6 @@ def part1():
     width = len(data)
     height = len(data[0])
 
-    result = 0
     processed = set()
     antena_map = deepcopy(data)
     only_antinodes_map = deepcopy(data)
@@ -171,7 +170,6 @@ def part1():
                         )
 
                     located_antinodes.add(antinode)
-                    result += 1
                 processed = processed.union(
                     {(from_node, to_node), (to_node, from_node)}
                 )
@@ -179,11 +177,12 @@ def part1():
 
     show_map(antena_map)
     show_map(only_antinodes_map)
-    log.info("Part 1 result: %d", result)
+    log.info("Part 1 result: %d", len(located_antinodes))
 
 
 def part2():
     data = get_input_data("day8.txt")
+    data = get_example_4_data()
     data = convert_to_array(data)
 
     nodes = get_all_nodes(data)
