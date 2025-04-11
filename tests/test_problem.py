@@ -22,6 +22,7 @@ from src.problems import (
     can_make_subsequence,
     max_ints_from_range,
     is_array_special,
+    CodewarUser,
 )
 
 from .five_digits_words import five_digits_words
@@ -348,3 +349,35 @@ def test_special_array_ii(input_data, expected):
     assert is_array_special(*input_data) == expected
 
 
+@pytest.mark.parametrize(
+    "task_rank, rank, progress",
+    (
+        (-8, -8, 3),
+        (-7, -8, 10),
+        (-6, -8, 40),
+        (-5, -8, 90),
+        (-4, -7, 60),
+    ),
+)
+def test_codewars_ranking(task_rank, rank, progress):
+    user = CodewarUser()
+    user.inc_progress(task_rank)
+    assert user.rank == rank
+    assert user.progress == progress
+
+
+def test_codewars_ranking_diff():
+    user = CodewarUser(-1)
+    user.inc_progress(1)
+    assert user.rank == -1
+    assert user.progress == 10
+
+
+def test_codewars_ranking_2():
+    user = CodewarUser()
+    user.inc_progress(1)
+    assert user.rank == -2
+    assert user.progress == 40
+    user.inc_progress(1)
+    assert user.rank == -2
+    assert user.progress == 80

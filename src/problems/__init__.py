@@ -18,3 +18,5 @@ from .check_if_double import check_if_n_and_its_double_exists
 from .add_spaces_to_string import add_spaces_to_string
 from .make_string_with_increment_substring import can_make_subsequence
 from .choose_integer_from_range import max_ints_from_range
+from .special_array_ii import is_array_special
+from .codewars_ranking import CodewarUser
