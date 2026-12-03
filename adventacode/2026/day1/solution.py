@@ -11,7 +11,7 @@ def get_data(filename):
 def main():
     data = get_data("input.txt")
     counter = Counter(data)
-    sorted_data = sorted(counter.items(), key=lambda x: x[1], reverse=True)
+    sorted_data = sorted(counter.items(), key=lambda x: x[1], reverse=False)
     top = []
     for i, v in enumerate(sorted_data):
         if i == 3:
