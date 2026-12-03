@@ -2,6 +2,7 @@
 --- Day 7: Bridge Repair ---
 
 28524075239 -- too low
+303876485655
 """
 import logging
 from dataclasses import dataclass
@@ -37,21 +38,31 @@ def get_example_data():
 
 def part1():
     data = get_input_data()
-    #data = get_example_data()
+    # data = get_example_data()
 
     equations = []
     for line in data.strip().split("\n"):
         left, right = line.split(":")
-        equations.append(Equation(expect=int(left), nums=[int(num) for num in right.split()]))
+        equations.append(
+            Equation(expect=int(left), nums=[int(num) for num in right.split()])
+        )
 
     result = 0
     for equation in equations:
-        for signs in product(*[['+', '*'] for _ in range(len(equation.nums) - 1)]):
+        for signs in product(
+            *[["+", "*", "||"] for _ in range(len(equation.nums) - 1)]
+        ):
             prev = equation.nums[0]
             full_expression = str(equation.nums[0])
             for i, sign in enumerate(signs, 1):
                 expression = f"{prev} {sign} {equation.nums[i]}"
-                prev = eval(expression)
+                match sign:
+                    case "+":
+                        prev = prev + equation.nums[i]
+                    case "*":
+                        prev = prev * equation.nums[i]
+                    case "||":
+                        prev = int(str(prev) + str(equation.nums[i]))
                 log.debug("Expression: %s", expression)
                 log.debug("Expression result: %d", prev)
                 full_expression += f" {sign} {equation.nums[i]}"
@@ -64,8 +75,9 @@ def part1():
 
     log.info(f"Part 1 Answer: {result}")
 
+
 def main():
-    #log.setLevel(logging.DEBUG)
+    # log.setLevel(logging.DEBUG)
     log.setLevel(logging.INFO)
     part1()
 

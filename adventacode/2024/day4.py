@@ -75,7 +75,7 @@ def conunt_in_line(line):
     return len(regex.findall(line))
 
 
-def letter_exits(letter, matrix, i, j) -> bool:
+def does_letter_exist(letter: str, matrix: list[list[str]], i: int, j: int) -> bool:
     try:
         return matrix[i][j] == letter
     except IndexError:
@@ -87,7 +87,7 @@ def count_diagonal(matrix):
     for i in range(len(matrix)):
         for j in range(len(matrix[i])):
             if all(
-                letter_exits(letter, matrix, i + gap, j + gap)
+                does_letter_exist(letter, matrix, i + gap, j + gap)
                 for gap, letter in enumerate("XMAS")
             ):
                 total += 1
@@ -107,6 +107,7 @@ def count_vertical(matrix):
 
 def part1():
     data = get_data()
+    data = get_example_data_part1()
     total = 0
     inverted_matrix = data[::-1]
 
@@ -130,13 +131,13 @@ def search_X_MAS(matrix):
             for word in ("MAS", "SAM"):
                 diagonal.append(
                     all(
-                        letter_exits(letter, matrix, i + gap, j + gap)
+                        does_letter_exist(letter, matrix, i + gap, j + gap)
                         for gap, letter in enumerate(word)
                     )
                 )
                 inverse_diagonal.append(
                     all(
-                        letter_exits(letter, matrix, i + i_shift, j + j_shift)
+                        does_letter_exist(letter, matrix, i + i_shift, j + j_shift)
                         for letter, i_shift, j_shift in zip(
                             word, range(3), range(2, -1, -1)
                         )

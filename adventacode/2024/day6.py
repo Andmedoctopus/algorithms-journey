@@ -2,6 +2,7 @@
 --- Day 6: Guard Gallivant ---
 
 5176 -- too low
+5177
 
 part 2
 1690 -- too high
