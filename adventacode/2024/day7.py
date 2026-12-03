@@ -4,6 +4,7 @@
 28524075239 -- too low
 303876485655
 """
+
 import logging
 from dataclasses import dataclass
 from itertools import product

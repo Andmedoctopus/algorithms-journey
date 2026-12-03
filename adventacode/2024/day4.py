@@ -9,66 +9,56 @@ def get_data():
 
 
 def get_example_data_part1() -> list[str]:
-    return """
-MMMSXXMASM
-MSAMXMSMSA
-AMXSXMAAMM
-MSAMASMSMX
-XMASAMXAMM
-XXAMMXXAMA
-SMSMSASXSS
-SAXAMASAAA
-MAMMMXMMMM
-MXMXAXMASX
-    """.split()
+    return [
+        "MMMSXXMASM",
+        "MSAMXMSMSA",
+        "AMXSXMAAMM",
+        "MSAMASMSMX",
+        "XMASAMXAMM",
+        "XXAMMXXAMA",
+        "SMSMSASXSS",
+        "SAXAMASAAA",
+        "MAMMMXMMMM",
+        "MXMXAXMASX",
+    ]
 
 
 def get_example_data_part2() -> list[str]:
-    return """
-.M.S......
-..A..MSMS.
-.M.S.MAA..
-..A.ASMSM.
-.M.S.M....
-..........
-S.S.S.S.S.
-.A.A.A.A..
-M.M.M.M.M.
-..........
-    """.split()
+    return [
+        ".M.S......",
+        "..A..MSMS.",
+        ".M.S.MAA..",
+        "..A.ASMSM.",
+        ".M.S.M....",
+        "..........",
+        "S.S.S.S.S.",
+        ".A.A.A.A..",
+        "M.M.M.M.M.",
+        "..........",
+    ]
 
 
 def highlighted_example_data() -> list[str]:
-    return """
-mmmsXXMASm
-mSAMXMsmsa
-amxsxmAamm
-msamasmSmX
-XMASAMXaMm
-xxammxxAma
-smsmsaSxss
-saxamasaaa
-mammmxmmmm
-mxmxaXMASx
-    """.split()
+    return [
+        "mmmsXXMASm",
+        "mSAMXMsmsa",
+        "amxsxmAamm",
+        "msamasmSmX",
+        "XMASAMXaMm",
+        "xxammxxAma",
+        "smsmsaSxss",
+        "saxamasaaa",
+        "mammmxmmmm",
+        "mxmxaXMASx",
+    ]
 
 
 def mini_example_part1():
-    return """
-..X...
-.SAMX.
-.A..A.
-XMAS.S
-.X....
-    """.split()
+    return ["..X...", ".SAMX.", ".A..A.", "XMAS.S", ".X...."]
 
 
 def mini_example_part2():
-    return """
-M.S.M.M.S.M.S.S
-.A...A...A...A.
-M.S.S.S.S.M.M.M
-    """.split()
+    return ["M.S.M.M.S.M.S.S", ".A...A...A...A.", "M.S.S.S.S.M.M.M"]
 
 
 def conunt_in_line(line):

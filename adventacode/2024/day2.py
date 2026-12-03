@@ -9,7 +9,7 @@ wrong:
 
 def get_reports():
     with open("day2.txt") as f:
-        return [[int(j) for j in i.split()] for i in f.readlines()]
+        return [[int(j) for j in i.split()] for i in f]
 
 
 def example_data():

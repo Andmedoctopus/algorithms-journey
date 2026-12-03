@@ -3,7 +3,6 @@
 
 from dataclasses import dataclass
 
-
 STONE = "#"
 EMPTY = "."
 OBSTACLE = "*"

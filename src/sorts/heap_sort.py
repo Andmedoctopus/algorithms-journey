@@ -1,4 +1,4 @@
-from src.common_comand import print_subtree, swap_values
+from src.common_comand import swap_values
 
 
 def get_left_index(i):

@@ -1,9 +1,6 @@
-from typing import Optional
-
 from src.constants import NodeColor
 from src.datastructures import get_tree_min
 from src.entities import BinaryTreeNode, ColoredBinaryTreeNode
-from src.entities.binary_tree import empty_node
 
 
 def rb_insert_value_to_tree(tree_node: ColoredBinaryTreeNode, value):
@@ -58,9 +55,7 @@ def rb_insert_fixup(node: ColoredBinaryTreeNode):
     node.get_root().color = NodeColor.BLACK
 
 
-def rb_transplant(
-    parent: ColoredBinaryTreeNode, child: Optional[ColoredBinaryTreeNode]
-):
+def rb_transplant(parent: ColoredBinaryTreeNode, child: ColoredBinaryTreeNode | None):
     if parent.is_root:
         parent.set_root(child)
 

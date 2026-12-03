@@ -1,9 +1,7 @@
-from typing import List
-
 from src.entities import Person
 
 
-def find_celebrity(persons: List[Person]):
+def find_celebrity(persons: list[Person]):
     l_index = 0
     r_index = len(persons) - 1
 

@@ -9,8 +9,7 @@ import pytest
 
 from src.datastructures import NoCollisionSimpleHashTable, SimpleHashTable
 from src.datastructures.binary_tree import create_tree_from_seq
-from src.entities import BinaryTreeNode, Person
-from src.problems import ListNode
+from src.entities import Person
 
 
 @dataclass

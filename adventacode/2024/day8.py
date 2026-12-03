@@ -3,12 +3,13 @@
 
 949 -- to low
 """
+
+import logging
+from collections import defaultdict
 from copy import deepcopy
 from dataclasses import dataclass
 from itertools import permutations
-from collections import defaultdict
-from pprint import pformat
-import logging
+
 from common import get_input_data
 
 logging.basicConfig(handlers=[logging.FileHandler("day8.log"), logging.StreamHandler()])
@@ -200,7 +201,6 @@ def part2():
         log.debug("Coordinates %s", len(coordinates))
         log.info("%s:%d", node, len(coordinates))
         for from_node, to_node in permutations(coordinates, 2):
-
             log.debug("From node: %s", from_node)
             log.debug("To node: %s", to_node)
             delta = from_node - to_node

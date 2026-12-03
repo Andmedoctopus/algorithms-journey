@@ -2,8 +2,8 @@
 Solution to problem "Daily Temperatures"
 https://leetcode.com/problems/daily-temperatures/
 """
+
 from dataclasses import dataclass
-from typing import List
 
 
 @dataclass
@@ -13,7 +13,7 @@ class Day:
 
 
 def temperature(days: int):
-    stack: List[Day] = []
+    stack: list[Day] = []
 
     days_count = len(days)
     result = [0 for _ in range(days_count)]

@@ -1,44 +1,44 @@
 import pytest
 
 from src.problems import (
+    CodewarUser,
+    ListNode,
+    add_spaces_to_string,
+    add_two_numbers,
+    can_make_subsequence,
+    check_if_n_and_its_double_exists,
     eval_rpn,
     find_celebrity,
+    find_champion_ii,
     find_max_sub_array_less_mem,
     find_max_subarray,
+    is_array_special,
+    max_ints_from_range,
+    max_matrix_sum,
     paths,
+    phone_letter_combination,
+    reverse_int_with_math,
+    reverse_int_with_str,
+    rotate_box,
+    shortest_distance_after_queries,
     temperature,
     two_sum,
-    reverse_int_with_str,
-    reverse_int_with_math,
-    rotate_box,
-    max_matrix_sum,
-    add_two_numbers,
-    ListNode,
-    phone_letter_combination,
-    find_champion_ii,
-    shortest_distance_after_queries,
-    check_if_n_and_its_double_exists,
-    add_spaces_to_string,
-    can_make_subsequence,
-    max_ints_from_range,
-    is_array_special,
-    CodewarUser,
 )
 
-from .five_digits_words import five_digits_words
-from .data.max_int_from_range import array as max_int_array
-from .data.shortest_distance_after_queriest_data import big_queries, big_query_expected
 from .conftest import (
     TestCase,
+    add_two_numbers_samples,
     generate_data_for_subarray,
+    get_special_array_data,
+    max_matrix_sum_samples,
+    reverse_int_sample,
     rpn_tokens,
     temperature_samples,
     two_sums_sample,
-    reverse_int_sample,
-    max_matrix_sum_samples,
-    add_two_numbers_samples,
-    get_special_array_data,
 )
+from .data.max_int_from_range import array as max_int_array
+from .data.shortest_distance_after_queriest_data import big_queries, big_query_expected
+from .five_digits_words import five_digits_words
 
 
 @pytest.mark.parametrize(

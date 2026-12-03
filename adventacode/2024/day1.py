@@ -7,7 +7,7 @@ from collections import Counter
 
 def get_arrays():
     with open("day1.txt") as f:
-        arr1, arr2 = zip(*((int(j) for j in i.split()) for i in f.readlines()))
+        arr1, arr2 = zip(*((int(j) for j in i.split()) for i in f))
     return arr1, arr2
 
 

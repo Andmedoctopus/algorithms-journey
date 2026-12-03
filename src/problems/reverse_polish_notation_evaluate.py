@@ -1,13 +1,12 @@
 import operator
-from typing import List
 
 
-def eval_rpn(tokens: List[str]):
+def eval_rpn(tokens: list[str]):
     operations_map = {
         "+": operator.add,
         "-": operator.sub,
         "*": operator.mul,
-        "/": lambda a, b: (int(a / b)),
+        "/": lambda a, b: int(a / b),
     }
 
     digit_stack = []

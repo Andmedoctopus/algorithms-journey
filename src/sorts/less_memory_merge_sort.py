@@ -1,6 +1,3 @@
-from copy import copy
-
-
 def merge(array, begin, mid, end):
     left_index = right_index = 0
 

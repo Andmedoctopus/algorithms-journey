@@ -8,10 +8,11 @@ part 2
 1690 -- too high
 1686
 """
-from multiprocessing import Pool, cpu_count
-from pprint import pformat, pprint
-from copy import deepcopy
+
 import logging
+from copy import deepcopy
+from multiprocessing import Pool, cpu_count
+from pprint import pformat
 
 logging.basicConfig()
 log = logging.getLogger(__name__)

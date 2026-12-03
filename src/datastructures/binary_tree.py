@@ -1,4 +1,4 @@
-from typing import Optional, Sequence
+from collections.abc import Sequence
 
 from src.entities import BinaryTreeNode
 
@@ -52,7 +52,7 @@ def get_sorted_list_by_tree_node(node: BinaryTreeNode):
     return [*left_side, node.value, *right_side]
 
 
-def transplant(parent: BinaryTreeNode, child: Optional[BinaryTreeNode]):
+def transplant(parent: BinaryTreeNode, child: BinaryTreeNode | None):
     if parent.is_root:
         parent.set_root(child)
 
