@@ -12,45 +12,82 @@ def print_map(forest_map) -> None:
     print(">>>>")
     for line in forest_map:
         print(line)
+        print()
     print(">>>>")
 
 
-def find_all_squares(i, j, forest_map) -> int:
-    squares = 0
-    edge_i = i + 1
-    edge_j = j + 1
-    while edge_i != len(forest_map) and edge_j != len(forest_map[i]):
-        print(f"{i=}, {j=}, {edge_i=}, {edge_j=}")
-        print(
-            forest_map[i][j],
-            forest_map[i][edge_j],
-            forest_map[edge_i][j],
-            forest_map[edge_i][edge_j],
+def are_all_vertices_tree(from_point, to_point, forest_map) -> list[tuple]:
+    previous_point = from_point
+    next_point = to_point
+    i_border = len(forest_map)
+    j_border = len(forest_map[from_point[0]])
+
+    coordinates = []
+    for _ in range(4):
+        vector = (next_point[0] - previous_point[0], next_point[1] - previous_point[1])
+
+        spined_vector = (vector[1], -vector[0])
+        previous_point = next_point
+        next_point = (
+            next_point[0] + spined_vector[0],
+            next_point[1] + spined_vector[1],
         )
 
+        print(f"{previous_point=} {next_point=}")
         if (
-            forest_map[i][j]
-            == forest_map[i][edge_j]
-            == forest_map[edge_i][j]
-            == forest_map[edge_i][edge_j]
+            next_point[0] < 0
+            or next_point[0] < 0
+            or next_point[0] >= i_border
+            or next_point[1] >= j_border
         ):
-            squares += 1
+            return []
 
-        edge_i += 1
-        edge_j += 1
+        if forest_map[next_point[0]][next_point[1]] != TREE:
+            return []
+        coordinates.append(previous_point)
+
+    return coordinates
+
+
+def saw_this_square(square, counted) -> bool:
+    for coordinates in counted:
+        for shift in range(len(square)):
+            shifted_square = square[shift : len(square)] + square[0:shift]
+            if shifted_square == coordinates:
+                return True
+    return False
+
+
+def find_all_squares(init_i, init_j, forest_map) -> int:
+    squares = 0
+    counted = []
+    for i in range(init_i, len(forest_map)):
+        for j in range(init_j, len(forest_map[i])):
+            if (i, j) == (init_i, init_j):
+                continue
+            if forest_map[i][j] == TREE:
+                print(f"> going to check {(init_i, init_j)=} {(i, j)=}")
+                square_coordinates = are_all_vertices_tree(
+                    (init_i, init_j), (i, j), forest_map
+                )
+                if square_coordinates and not saw_this_square(
+                    square_coordinates, counted
+                ):
+                    print("is a square")
+                    counted.append(square_coordinates)
+                    squares += 1
 
     return squares
 
 
 def main() -> None:
-    forest_map = get_data("input.txt")
+    forest_map = get_data("example4.txt")
     print_map(forest_map)
 
     total_squares = 0
     for i in range(len(forest_map)):
         for j in range(len(forest_map[i])):
-            obj = forest_map[i][j]
-            if obj == TREE:
+            if forest_map[i][j] == TREE:
                 total_squares += find_all_squares(i, j, forest_map)
 
     print(f"{total_squares=}")
