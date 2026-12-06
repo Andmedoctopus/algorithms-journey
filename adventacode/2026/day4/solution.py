@@ -59,9 +59,9 @@ def main():
     barcodes = get_data("input.txt")
     print(barcodes)
 
-    total = 0
-    for barcode in barcodes:
-        total += find_shortest_code(barcode)
+    barcode = "".join(i.strip() for i in barcodes)
+    print(f">>>> {barcode}")
+    total = find_shortest_code(barcode)
 
     print(f"{total=}")
 
